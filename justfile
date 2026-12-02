@@ -43,6 +43,10 @@ load *args:
 collect *args:
     uv run python scripts/collect_sets.py {{args}}
 
+# Parte 2: relatório das estatísticas a partir de results/ e do log (não precisa do serviço). Ex.: just report --sla-ms 100
+report *args:
+    uv run python scripts/report_stats.py {{args}}
+
 # Acompanha o log crescendo em tempo real (Ctrl+C para sair)
 [windows]
 tail-log:

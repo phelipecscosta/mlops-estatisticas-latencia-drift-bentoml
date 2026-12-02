@@ -117,6 +117,10 @@ def run_all(client: httpx.Client, url: str, names: list[str], n: int, workers: i
     jobs = [(name, req) for name in names for req in build_set(name, n)]
     # Intercala os conjuntos: aquecimento da CPU e outros efeitos de tempo atingem todos por igual
     random.Random(SHUFFLE_SEED).shuffle(jobs)
+    # Aquecimento IMEDIATAMENTE antes da medição: a conexão já aberta e o serviço já "quente"
+    print(f"Aquecimento: {WARMUP} pedidos (fora da análise)...", flush=True)
+    for req in build_set("reference", WARMUP):
+        send(client, url, req["content"], scenario=None)
     rows = {name: [] for name in names}
     with ThreadPoolExecutor(max_workers=workers) as pool:  # workers=1: um pedido por vez
         results = pool.map(lambda job: send(client, url, job[1]["content"], SETS[job[0]][0]), jobs)
@@ -138,7 +142,9 @@ def main() -> None:
     parser.add_argument("--sets", nargs="+", choices=list(SETS), default=list(SETS), help="conjuntos a enviar")
     parser.add_argument("--n", type=int, default=300, help="pedidos por conjunto (padrão: 300; mínimo exigido: 100)")
     parser.add_argument("--workers", type=int, default=1, help="pedidos simultâneos (padrão: 1 = um por vez)")
-    parser.add_argument("--url", default="http://localhost:3000", help="endereço do serviço")
+    # 127.0.0.1 e não "localhost": no Windows, "localhost" tenta IPv6 (::1) primeiro e, como o
+    # serviço escuta só em IPv4, cada conexão nova pode atrasar ~2 s até cair para IPv4
+    parser.add_argument("--url", default="http://127.0.0.1:3000", help="endereço do serviço")
     args = parser.parse_args()
 
     try:  # falha cedo, com mensagem clara, se o serviço não estiver no ar
@@ -148,9 +154,6 @@ def main() -> None:
 
     url = f"{args.url}/classify"
     with httpx.Client(timeout=60) as client:
-        print(f"Aquecimento: {WARMUP} pedidos (fora da análise)...", flush=True)
-        for req in build_set("reference", WARMUP):
-            send(client, url, req["content"], scenario=None)
         rows = run_all(client, url, args.sets, args.n, args.workers)
     failed = 0
     for name, set_rows in rows.items():
