@@ -1,0 +1,39 @@
+// Fonte da figura docs/figuras/problemas_parte2.png. Regerar (requer Graphviz): dot -Tpng -Gdpi=150 problemas_parte2.dot -o problemas_parte2.png
+digraph G {
+  graph [rankdir=LR, fontname="Inter", fontsize=18, nodesep=0.35, ranksep=0.35, pad=0.3, newrank=true,
+         label=<<b>Problemas reais encontrados e como foram corrigidos</b><br/><font point-size="12">cada problema apareceu nos dados de uma versão e foi corrigido antes da versão seguinte</font>>, labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, color="#5b6b7a", fillcolor="#f4f6f8", margin="0.14,0.08", width=2.6];
+  edge  [color="#5b6b7a", arrowsize=0.7];
+
+  h1 [label=<<b>Versão</b>>, shape=plaintext, fillcolor=white, style=""];
+  h2 [label=<<b>O que os dados mostraram</b>>, shape=plaintext, style=""];
+  h3 [label=<<b>Diagnóstico</b>>, shape=plaintext, style=""];
+  h4 [label=<<b>Correção</b>>, shape=plaintext, style=""];
+  h5 [label=<<b>Depois</b>>, shape=plaintext, style=""];
+  h1 -> h2 -> h3 -> h4 -> h5 [style=invis];
+
+  a1 [label=<<b>1ª coleta</b><br/><font point-size="10">conjuntos enviados<br/>um após o outro</font>>, fillcolor="#eef4fb"];
+  a2 [label=<Medianas no cliente:<br/>63 → 78 → 92 ms<br/><font point-size="10">(referência → controle → produção)</font>>, fillcolor="#fde2d8", color="#c0583a"];
+  a3 [label=<Controle e referência têm<br/>a mesma receita: a diferença<br/>vem do <b>tempo</b> (CPU esquentando),<br/>não das imagens>];
+  a4 [label=<<b>Envio intercalado</b><br/><font point-size="10">900 pedidos em ordem sorteada<br/>(semente fixa) · problema 16</font>>, fillcolor="#dff2df", color="#3d8b4f"];
+  a5 [label=<78 / 80 / 79 ms>, fillcolor="#d7f0dc", color="#3d8b4f"];
+  a1 -> a2 -> a3 -> a4 -> a5;
+
+  b1 [label=<<b>2ª coleta</b><br/><font point-size="10">aquecimento antes de<br/>montar as imagens</font>>, fillcolor="#eef4fb"];
+  b2 [label=<1º pedido medido:<br/><b>2.119 ms</b> no cliente,<br/>50,8 ms no servidor>, fillcolor="#fde2d8", color="#c0583a"];
+  b3 [label=<Conexão ociosa fechada (~25 s);<br/>no Windows, <i>localhost</i> tenta<br/>IPv6 antes e perde ~2 s:<br/><b>defeito do instrumento</b>>];
+  b4 [label=<<b>Aquecimento colado à medição</b><br/><b>+ 127.0.0.1</b><br/><font point-size="10">problema 17</font>>, fillcolor="#dff2df", color="#3d8b4f"];
+  b5 [label=<Máximo 174,5 ms<br/><font point-size="10">(servidor: 159,1 ms no mesmo pedido)</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
+  b1 -> b2 -> b3 -> b4 -> b5;
+
+  c1 [label=<<b>1ª análise de drift</b><br/><font point-size="10">KS por p-valor;<br/>PSI por faixas fixas</font>>, fillcolor="#eef4fb"];
+  c2 [label=<PSI do rótulo = 0,115:<br/>faixa "investigar"<br/>mas p = 0,11 (acaso possível)>, fillcolor="#fde2d8", color="#c0583a"];
+  c3 [label=<Faixas fixas ignoram o tamanho<br/>da amostra; o rótulo é pouco<br/>sensível (erros espalhados<br/>por muitas classes)>];
+  c4 [label=<<b>Critério único: p &lt; 0,05</b><br/><font point-size="10">PSI com permutação + KS da<br/>confiança · problemas 18 e 19</font>>, fillcolor="#dff2df", color="#3d8b4f"];
+  c5 [label=<Vereditos coerentes;<br/>controle sem alarmes>, fillcolor="#d7f0dc", color="#3d8b4f"];
+  c1 -> c2 -> c3 -> c4 -> c5;
+
+  {rank=same; h1; a1; b1; c1;} {rank=same; h2; a2; b2; c2;} {rank=same; h3; a3; b3; c3;}
+  {rank=same; h4; a4; b4; c4;} {rank=same; h5; a5; b5; c5;}
+  h1 -> a1 -> b1 -> c1 [style=invis]; 
+}

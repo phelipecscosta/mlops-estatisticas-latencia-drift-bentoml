@@ -4,6 +4,8 @@
 
 Como reproduzir: ver o [README](README.md), seção "Parte 2". Resumo gerado automaticamente: [`results/resumo.md`](results/resumo.md).
 
+![Visão geral da Parte 2: dos conjuntos de imagens aos vereditos](docs/figuras/pipeline_parte2.png)
+
 ## 1. O que foi feito
 
 O serviço é o da Parte 1: classificação de imagens com ResNet-50 (`microsoft/resnet-50`) no BentoML, em CPU, endpoint
@@ -93,6 +95,8 @@ Por que a mudança na entrada quase não aparece na saída (detalhe por tipo de 
 
 Lição de monitoramento: drift de entrada nem sempre vira problema de saída, e um problema de saída pode vir de algo que a
 variável de entrada escolhida não enxerga. Por isso monitora-se ao menos uma variável de cada lado.
+
+![Problemas reais encontrados e como foram corrigidos](docs/figuras/problemas_parte2.png)
 
 ## 4. Decisões e problemas encontrados
 

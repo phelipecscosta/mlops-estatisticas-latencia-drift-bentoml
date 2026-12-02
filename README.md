@@ -95,6 +95,7 @@ scripts/report_stats.py     gera tabelas, figuras e resumo a partir de results/ 
 analysis/stats.py           funções de estatística: leitura, junção pelo request_id, percentis, KS, PSI, permutação
 tests/test_stats.py         7 testes rápidos das funções acima (não sobem o serviço)
 results/                    resultados da coleta oficial (versionados como evidência)
+docs/figuras/               figuras do relatório (PNG) e suas fontes Graphviz (.dot)
 RELATORIO.md                relatório breve
 DECLARACAO_USO_IA.md        declaração de uso de IA
 ```

@@ -1,0 +1,59 @@
+// Fonte da figura docs/figuras/pipeline_parte2.png. Regerar (requer Graphviz): dot -Tpng -Gdpi=150 pipeline_parte2.dot -o pipeline_parte2.png
+digraph G {
+  graph [rankdir=TB, fontname="Inter", fontsize=13, nodesep=0.25, ranksep=0.35, pad=0.3, newrank=true, ordering=out, bgcolor="white",
+         label=<<b>AV2 Parte 2 — do conjunto de imagens ao veredito</b>>, labelloc=t, fontsize=18];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, color="#5b6b7a", fillcolor="#f4f6f8", margin="0.15,0.08"];
+  edge  [color="#5b6b7a", arrowsize=0.7, fontname="Inter", fontsize=10];
+
+  subgraph cluster_a {
+    label=<<b>1. Montagem dos conjuntos</b><br/><font point-size="10">scripts/collect_sets.py · em memória · sementes fixas</font>>;
+    fontsize=14; style="rounded,filled"; fillcolor="#eef4fb"; color="#9fb7d4";
+    samples [label=<<b>samples/</b><br/>7 fotos reais<br/>+ 1 ruído sintético>, fillcolor="white"];
+    ref  [label=<<b>Referência</b> · 300<br/><font point-size="10">7 fotos, variações leves<br/>("inputs ideais")</font>>, fillcolor="#dbe9f7"];
+    ctl  [label=<<b>Controle</b> · 300<br/><font point-size="10">mesma receita,<br/>outra semente (ruído)</font>>, fillcolor="#fdebd3"];
+    prod [label=<<b>Produção</b> · 300<br/><font point-size="10">57% normal · 20% pouca luz<br/>~20% borrada/comprimida/baixa res.<br/>3% sem conteúdo</font>>, fillcolor="#dff2df"];
+    samples -> ref; samples -> ctl; samples -> prod;
+    {rank=same; ref; ctl; prod;}
+  }
+
+  subgraph cluster_b {
+    label=<<b>2. Coleta</b><br/><font point-size="10">just collect · ~3 min</font>>;
+    fontsize=14; style="rounded,filled"; fillcolor="#f6f1fa"; color="#c4b1d8";
+    warm [label=<10 pedidos de<br/>aquecimento<br/><font point-size="10">(descartados)</font>>];
+    send [label=<<b>900 pedidos</b><br/>1 por vez, intercalados<br/><font point-size="10">ordem sorteada · tempo medido<br/>no cliente (perf_counter)</font>>];
+    svc  [label=<<b>POST /classify</b><br/>BentoML · ResNet-50 · CPU>, fillcolor="#ffffff", penwidth=1.6];
+    warm -> send -> svc;
+    {rank=same; warm; send; svc;}
+  }
+  ref -> send; ctl -> send; prod -> send;
+
+  subgraph cluster_c {
+    label=<<b>Registros</b>>; fontsize=14; style="rounded,dashed"; color="#9aa5b1";
+    log [label=<<b>logs/inference.jsonl</b><br/><font point-size="10">servidor: mean_L, top1_label,<br/>latency_ms ... (não versionado)</font>>, shape=note, fillcolor="#fffbe6"];
+    {rank=same; log; csv;}
+    csv [label=<<b>results/&lt;conjunto&gt;.csv</b><br/><font point-size="10">cliente: client_ms, request_id,<br/>resposta, tipo (versionado)</font>>, shape=note, fillcolor="#fffbe6"];
+  }
+  svc -> log [label=" 1 linha/pedido"]; send -> csv;
+
+  subgraph cluster_d {
+    label=<<b>3. Análise</b><br/><font point-size="10">just report · analysis/stats.py · 7 testes</font>>;
+    fontsize=14; style="rounded,filled"; fillcolor="#eef7f1"; color="#9cc7a9";
+    join [label=<<b>Junção pelo request_id</b><br/><font point-size="10">900/900 encontrados<br/>(para se faltar algum)</font>>];
+    p1 [label=<<b>Passo 1 · tempo</b><br/><font point-size="10">mediana, p90, p95, p99<br/>boxplot + violino</font>>];
+    p3 [label=<<b>Passo 3 · drift</b> vs referência<br/><font point-size="10">KS mean_L (entrada)<br/>PSI top1_label (saída, permutação)<br/>KS top1_score (saída, compl.)<br/>alarme único: p &lt; 0,05</font>>];
+    join -> p1; join -> p3;
+    {rank=same; p1; p3;}
+  }
+  log -> join; csv -> join;
+
+  subgraph cluster_e {
+    label=<<b>Resultados (coleta oficial, 02/12/2026)</b>>; fontsize=14; style="rounded,filled"; fillcolor="#fafafa"; color="#9aa5b1";
+    r1 [label=<<b>SLA p95 &lt; 400 ms: ATENDE</b><br/><font point-size="10">p95 = 102,1 ms (cliente)</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
+    r2 [label=<<b>Entrada: MUDOU</b><br/><font point-size="10">KS mean_L = 0,163 · p = 0,00065</font>>, fillcolor="#fde2d8", color="#c0583a"];
+    r3 [label=<<b>Saídas: sem mudança</b><br/><font point-size="10">PSI = 0,115 · p = 0,11<br/>KS confiança = 0,077 · p = 0,34</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
+    r4 [label=<<b>Controle: sem alarmes</b><br/><font point-size="10">os critérios não acusam<br/>mudança inexistente</font>>, fillcolor="#eceff2"];
+    {rank=same; r1; r2; r3; r4;}
+    r1 -> r2 -> r3 -> r4 [style=invis];
+  }
+  p1 -> r1; p3 -> r2; p3 -> r3; p3 -> r4;
+}
