@@ -3,6 +3,7 @@
 **Disciplina:** MLOps (CESAR School) · **Aluno:** Phelipe Calado de Souza Costa · **Data da coleta oficial:** 02/12/2026
 
 Como reproduzir: ver o [README](README.md), seção "Parte 2". Resumo gerado automaticamente: [`results/resumo.md`](results/resumo.md).
+Extra: os mesmos resultados num dashboard interativo em Streamlit (seção 6).
 
 ![Visão geral da Parte 2: dos conjuntos de imagens aos vereditos](docs/figuras/pipeline_parte2.png)
 
@@ -121,3 +122,19 @@ variável de entrada escolhida não enxerga. Por isso monitora-se ao menos uma v
 - **`mean_L` só enxerga brilho:** desfoque e compressão passam despercebidos; a nitidez (`sharpness`, já registrada no log) cobriria isso.
 - **Recomendações:** monitorar também a fatia de classes inesperadas ("outras") e de baixa confiança, que foi o sinal mais claro;
   usar janelas maiores (ex.: 1000 pedidos) para ganhar sensibilidade nas saídas.
+
+
+## 6. Extra: dashboard interativo
+
+`just dashboard` (http://localhost:8501) mostra o conteúdo deste relatório numa página interativa. Ela usa as mesmas funções
+de `analysis/stats.py`: nenhum cálculo é repetido, então a página e o relatório não têm como divergir. A barra lateral permite
+mudar o limite do SLA, o nível de significância α e a medida de tempo (cliente ou servidor); indicadores, linha do SLA nos
+gráficos e vereditos são recalculados na hora. A página lê `results/dados_analise.csv` (os 900 pedidos já unidos ao log,
+versionado), por isso abre direto num clone recém-baixado, sem o serviço e sem o log.
+
+![Dashboard: tempo de resposta](docs/figuras/dashboard_tempo.png)
+
+![Dashboard: drift](docs/figuras/dashboard_drift.png)
+
+Uso típico em monitoramento: ajustar o limite ao SLA real do serviço e ver se ele continua atendido; ou mudar α para ver quão
+robusto é cada veredito (o `mean_L` da produção continua "MUDOU" mesmo com α = 0,01, porque p = 0,00065).

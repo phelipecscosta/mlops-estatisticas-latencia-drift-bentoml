@@ -8,6 +8,7 @@ Gera em results/:
 - drift_ks_acumuladas.png         distribuições acumuladas de mean_L e top1_score (o KS é a maior distância vertical)
 - drift_top1_label_barras.png     proporção de cada rótulo top-1 por conjunto (base do PSI)
 - resumo.md                       tabelas e vereditos em Markdown
+- dados_analise.csv               um pedido por linha, já unido ao log (entrada do dashboard)
 
 Uso:
     uv run python scripts/report_stats.py                 # SLA padrão: p95 < 400 ms
@@ -31,6 +32,9 @@ from analysis.stats import (  # noqa: E402
     psi_categorical, psi_permutation_p,
 )
 import numpy as np  # noqa: E402
+
+DASHBOARD_COLUMNS = ["conjunto", "ordem", "envio", "tipo", "request_id", "client_ms", "latency_ms",
+                     "mean_L", "top1_label", "top1_score"]
 
 
 def md_table(df, digits: int = 1) -> str:
@@ -202,6 +206,9 @@ def main() -> None:
     except (FileNotFoundError, ValueError) as exc:
         sys.exit(f"ERRO: {exc}")
     df = df[df["http_status"] == 200]  # só pedidos válidos (a coleta já garante; aqui é defesa)
+    # Dados já unidos ao log, só com as colunas usadas (sem imagens nem dados pessoais): o dashboard
+    # lê este arquivo, então funciona mesmo sem o log (que não é versionado)
+    df[DASHBOARD_COLUMNS].to_csv(args.results / "dados_analise.csv", index=False)
 
     sections = ["# Resumo das estatísticas de monitoramento",
                 latency_section(df, args.results, args.sla_ms),

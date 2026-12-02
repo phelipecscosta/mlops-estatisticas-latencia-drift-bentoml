@@ -72,9 +72,21 @@ Leva cerca de 10 s e imprime o resumo em Markdown (tabelas e vereditos). Arquivo
 | `drift_ks_acumuladas.png` | distribuições acumuladas do brilho e da confiança (o KS é a maior distância vertical) |
 | `drift_top1_label_barras.png` | proporção de cada classe top-1 por conjunto (base do PSI) |
 | `resumo.md` | todas as tabelas e vereditos acima, em Markdown |
+| `dados_analise.csv` | os 900 pedidos já unidos ao log, só com as colunas usadas (entrada do dashboard) |
 
 Os resultados da coleta oficial já estão versionados em `results/`: dá para lê-los sem rodar nada. Para gerá-los de novo, é
 preciso o log, que não é versionado: rode os Passos 2 a 4.
+
+### Passo 5 (extra) — Dashboard interativo
+
+```bash
+just dashboard      # sem just: uv run --group dashboard streamlit run dashboard.py --server.headless true --browser.gatherUsageStats false
+```
+
+Abra **http://localhost:8501** no navegador (Ctrl+C no terminal para sair). Na primeira vez, o `uv` instala o Streamlit (grupo
+`dashboard`, separado do essencial). A página mostra o mesmo conteúdo do relatório, calculado pelas mesmas funções de
+`analysis/stats.py`, com controles para o limite do SLA, o nível de significância α e a medida de tempo (cliente ou servidor).
+Lê `results/dados_analise.csv`, que já está versionado: **abre direto num clone recém-baixado, sem serviço e sem log.**
 
 ### Opções
 
@@ -96,6 +108,7 @@ analysis/stats.py           funções de estatística: leitura, junção pelo re
 tests/test_stats.py         7 testes rápidos das funções acima (não sobem o serviço)
 results/                    resultados da coleta oficial (versionados como evidência)
 docs/figuras/               figuras do relatório (PNG) e suas fontes Graphviz (.dot)
+dashboard.py                extra: dashboard em Streamlit (mesmas funções de analysis/stats.py)
 RELATORIO.md                relatório breve
 DECLARACAO_USO_IA.md        declaração de uso de IA
 ```
@@ -151,6 +164,7 @@ A escolha das variáveis e do formato do log está justificada numa análise CRI
     - [Passo 2 — Subir o serviço (terminal 1)](#passo-2--subir-o-serviço-terminal-1)
     - [Passo 3 — Coletar os três conjuntos (terminal 2)](#passo-3--coletar-os-três-conjuntos-terminal-2)
     - [Passo 4 — Gerar o relatório (terminal 2; o serviço pode estar desligado)](#passo-4--gerar-o-relatório-terminal-2-o-serviço-pode-estar-desligado)
+    - [Passo 5 (extra) — Dashboard interativo](#passo-5-extra--dashboard-interativo)
     - [Opções](#opções)
     - [Arquivos da Parte 2](#arquivos-da-parte-2)
     - [Decisões de processo](#decisões-de-processo)

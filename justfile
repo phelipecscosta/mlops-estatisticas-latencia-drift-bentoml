@@ -47,6 +47,10 @@ collect *args:
 report *args:
     uv run python scripts/report_stats.py {{args}}
 
+# Extra da Parte 2: dashboard interativo em http://localhost:8501 (lê results/dados_analise.csv; Ctrl+C para sair)
+dashboard:
+    uv run --group dashboard streamlit run dashboard.py --server.headless true --browser.gatherUsageStats false
+
 # Acompanha o log crescendo em tempo real (Ctrl+C para sair)
 [windows]
 tail-log:
