@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analysis.stats import SETS, join_with_log, percentile_table
+from analysis.stats import SETS, join_with_log, ks_compare, percentile_table, psi_band, psi_categorical, psi_permutation_p
 
 
 def fake_data(n: int = 10) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -41,3 +41,36 @@ def test_juncao_para_se_faltar_pedido_no_log():
     collection, log = fake_data()
     with pytest.raises(ValueError, match="não estão no log"):
         join_with_log(collection, log.iloc[1:])
+
+
+
+# ------------------------------- KS e PSI -------------------------------
+def test_ks_amostras_iguais_e_deslocadas():
+    x = np.arange(300, dtype=float)
+    same = ks_compare(x, x)
+    assert same["D"] == 0 and not same["alarme"]
+    shifted = ks_compare(x, x + 150)  # metade da amostra deslocada para fora
+    assert shifted["D"] == pytest.approx(0.5) and shifted["alarme"]
+    assert same["D_crit"] == pytest.approx(0.111, abs=0.001)  # 300 x 300, alfa = 5%
+
+
+def test_psi_iguais_e_categoria_nova():
+    ref = pd.Series(["a"] * 50 + ["b"] * 50)
+    psi_same, _ = psi_categorical(ref, ref.copy())
+    assert psi_same == pytest.approx(0.0)
+    cur = pd.Series(["a"] * 50 + ["z"] * 50)  # "z" não existe na referência: vai para "outras"
+    psi_new, table = psi_categorical(ref, cur)
+    assert table.loc["outras", "atual"] == pytest.approx(0.5)
+    assert psi_new > 0.25 and psi_band(psi_new) == "mudança"
+
+
+def test_faixas_do_psi():
+    assert [psi_band(v) for v in (0.05, 0.10, 0.25, 0.30)] == ["estável", "investigar", "investigar", "mudança"]
+
+
+
+def test_psi_permutacao():
+    ref = pd.Series(["a"] * 50 + ["b"] * 50)
+    assert psi_permutation_p(ref, ref.copy(), n_perm=200) == pytest.approx(1.0)  # sem diferença: p = 1
+    cur = pd.Series(["a"] * 90 + ["b"] * 10)  # composição bem diferente
+    assert psi_permutation_p(ref, cur, n_perm=200) < 0.01

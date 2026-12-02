@@ -4,6 +4,9 @@ e do log do servidor (logs/inference.jsonl). Não precisa do serviço no ar.
 Gera em results/:
 - latencia_percentis.csv          mediana, p90, p95, p99 do tempo (cliente e servidor), por conjunto e total
 - latencia_boxplot_violino.png    boxplot e gráfico de violino do tempo no cliente
+- drift_ks_psi.csv                KS (mean_L, top1_score) e PSI (top1_label) contra a referência, com p-valores
+- drift_ks_acumuladas.png         distribuições acumuladas de mean_L e top1_score (o KS é a maior distância vertical)
+- drift_top1_label_barras.png     proporção de cada rótulo top-1 por conjunto (base do PSI)
 - resumo.md                       tabelas e vereditos em Markdown
 
 Uso:
@@ -23,7 +26,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # permite "from analysis ..." rodando o script de qualquer pasta
-from analysis.stats import SET_NAMES_PT, SETS, join_with_log, load_collection, load_log, percentile_table  # noqa: E402
+from analysis.stats import (  # noqa: E402
+    ALPHA, SET_NAMES_PT, SETS, join_with_log, ks_compare, load_collection, load_log, percentile_table, psi_band,
+    psi_categorical, psi_permutation_p,
+)
+import numpy as np  # noqa: E402
 
 
 def md_table(df, digits: int = 1) -> str:
@@ -75,6 +82,113 @@ def latency_section(df, out: Path, sla_ms: float) -> str:
         "![Boxplot e violino](latencia_boxplot_violino.png)",
     ])
 
+def ecdf(values):
+    """Distribuição acumulada empírica: x ordenado e fração de valores <= x."""
+    x = np.sort(np.asarray(values, dtype=float))
+    return x, np.arange(1, len(x) + 1) / len(x)
+
+
+def max_gap(ref, cur):
+    """Ponto x onde as acumuladas mais se afastam (onde o KS mede D) e as duas alturas ali."""
+    grid = np.sort(np.concatenate([ref, cur]))
+    f_ref = np.searchsorted(np.sort(ref), grid, side="right") / len(ref)
+    f_cur = np.searchsorted(np.sort(cur), grid, side="right") / len(cur)
+    i = int(np.argmax(np.abs(f_ref - f_cur)))
+    return grid[i], f_ref[i], f_cur[i]
+
+
+def plot_ecdfs(ax, df, column: str, xlabel: str, title: str) -> None:
+    """Acumuladas dos 3 conjuntos numa variável; seta vermelha = D entre referência e produção."""
+    for s, style in zip(SETS, ["-", "--", "-"]):
+        x, y = ecdf(df.loc[df["conjunto"] == s, column])
+        ax.step(x, y, where="post", linestyle=style, label=SET_NAMES_PT[s])
+    ref = df.loc[df["conjunto"] == "reference", column].to_numpy()
+    prod = df.loc[df["conjunto"] == "production", column].to_numpy()
+    x0, y_ref, y_cur = max_gap(ref, prod)
+    ax.annotate("", xy=(x0, y_cur), xytext=(x0, y_ref), arrowprops={"arrowstyle": "<->", "color": "red"})
+    ax.annotate(f"D = {abs(y_cur - y_ref):.3f}", xy=(x0, (y_ref + y_cur) / 2), xytext=(6, 0),
+                textcoords="offset points", color="red", va="center")
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel("fração dos pedidos com valor ≤ x")
+    ax.set_title(title)
+    ax.grid(alpha=0.3)
+    ax.legend(loc="upper left")
+
+
+def drift_section(df, out: Path) -> str:
+    """Passo 3: drift contra a referência. Mesmo critério de alarme para KS e PSI: p < 0,05.
+
+    - mean_L (entrada, contínua)        -> KS
+    - top1_label (saída, categórica)    -> PSI, com p-valor por permutação
+    - top1_score (saída, contínua)      -> KS, complementar: o rótulo é pouco sensível quando os
+                                           erros do modelo se espalham por muitas classes
+    """
+    ref = df[df["conjunto"] == "reference"]
+    rows, tables = [], {}
+    for s in ["control", "production"]:
+        cur = df[df["conjunto"] == s]
+        comparison = f"referência × {SET_NAMES_PT[s]}"
+        for column, role in [("mean_L", "entrada"), ("top1_score", "saída, complementar")]:
+            ks = ks_compare(ref[column], cur[column])
+            rows.append({"comparação": comparison, "variável": f"{column} ({role})", "método": "KS",
+                         "valor": ks["D"], "referência de tamanho": f"D crítico {ks['D_crit']:.3f}",
+                         "p_valor": ks["p"]})
+        psi, tables[s] = psi_categorical(ref["top1_label"], cur["top1_label"])
+        rows.append({"comparação": comparison, "variável": "top1_label (saída)", "método": "PSI",
+                     "valor": psi, "referência de tamanho": f"faixa clássica: {psi_band(psi)}",
+                     "p_valor": psi_permutation_p(ref["top1_label"], cur["top1_label"])})
+    result = pd.DataFrame(rows)
+    result["veredito"] = np.where(result["p_valor"] < ALPHA, "MUDOU", "sem mudança")
+    order = {"mean_L (entrada)": 0, "top1_label (saída)": 1, "top1_score (saída, complementar)": 2}
+    result = result.sort_values(["comparação", "variável"], key=lambda c: c.map(order) if c.name == "variável" else c)
+    result.to_csv(out / "drift_ks_psi.csv", index=False, float_format="%.4f")
+    shown = result.assign(valor=result["valor"].map("{:.3f}".format),
+                          p_valor=result["p_valor"].map("{:.2g}".format)).set_index("comparação")
+    shown = shown.rename(columns={"p_valor": "p-valor"})
+
+    # Figura 1: acumuladas (KS) da entrada e da saída contínua
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
+    plot_ecdfs(ax1, df, "mean_L", "mean_L (brilho médio, 0 a 255)", "Entrada: brilho (KS)")
+    plot_ecdfs(ax2, df, "top1_score", "top1_score (confiança top-1, 0 a 1)", "Saída: confiança (KS, complementar)")
+    fig.tight_layout()
+    fig.savefig(out / "drift_ks_acumuladas.png", dpi=120)
+    plt.close(fig)
+
+    # Figura 2: proporção de cada rótulo top-1 (10 mais frequentes da referência + "outras")
+    shares = pd.DataFrame({"referência": tables["production"]["referência"],
+                           "controle": tables["control"]["atual"],
+                           "produção": tables["production"]["atual"]})
+    shares.index = [c.split(",")[0] for c in shares.index]  # rótulo curto: "ballpoint, ballpoint pen" -> "ballpoint"
+    ax = shares.iloc[::-1].plot.barh(figsize=(8, 5.5), width=0.8)
+    ax.set_xlabel("proporção dos pedidos")
+    ax.set_title("Saída: rótulo top-1 por conjunto (PSI)")
+    ax.grid(axis="x", alpha=0.3)
+    ax.figure.tight_layout()
+    ax.figure.savefig(out / "drift_top1_label_barras.png", dpi=120)
+    plt.close(ax.figure)
+
+    # Produção por tipo de pedido: explica QUAL problema mexeu na entrada e na saída
+    prod_df = df[df["conjunto"] == "production"]
+    by_type = prod_df.groupby("tipo").agg(n=("request_id", "count"), mean_L_mediana=("mean_L", "median"),
+                                          confianca_mediana=("top1_score", "median"))
+    by_type = by_type.sort_values("n", ascending=False)
+    top_contrib = tables["production"]["parcela_psi"].sort_values(ascending=False).head(3)
+
+    return "\n\n".join([
+        "## 2. Drift: referência × controle e referência × produção",
+        "Critério único de alarme: **p-valor < 0,05** (a diferença dificilmente é acaso). KS: p-valor do teste "
+        "de duas amostras; PSI: p-valor por permutação (1000 sorteios). O D e o PSI medem o TAMANHO da "
+        "mudança; o D crítico e a faixa clássica do PSI (< 0,10 estável · 0,10–0,25 investigar · > 0,25 "
+        "mudança) são só referências de tamanho. O controle tem a mesma receita da referência: os valores "
+        "dele mostram o ruído natural da amostragem.",
+        md_table(shown),
+        "![Distribuições acumuladas (KS)](drift_ks_acumuladas.png)",
+        "![Rótulo top-1 por conjunto (PSI)](drift_top1_label_barras.png)",
+        "Categorias que mais contribuíram para o PSI da produção: "
+        + "; ".join(f"{cat} ({v:.3f})" for cat, v in top_contrib.items()) + ".",
+        "Produção por tipo de pedido (só existe na simulação; em produção real o tipo é desconhecido):",
+        md_table(by_type, digits=2),
+    ])
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Relatório de estatísticas de monitoramento (Parte 2).")
@@ -89,7 +203,9 @@ def main() -> None:
         sys.exit(f"ERRO: {exc}")
     df = df[df["http_status"] == 200]  # só pedidos válidos (a coleta já garante; aqui é defesa)
 
-    sections = ["# Resumo das estatísticas de monitoramento", latency_section(df, args.results, args.sla_ms)]
+    sections = ["# Resumo das estatísticas de monitoramento",
+                latency_section(df, args.results, args.sla_ms),
+                drift_section(df, args.results)]
     (args.results / "resumo.md").write_text("\n\n".join(sections) + "\n", encoding="utf-8")
     print("\n\n".join(sections))
     print(f"\nArquivos gravados em: {args.results}")

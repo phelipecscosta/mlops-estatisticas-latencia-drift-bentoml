@@ -1,0 +1,7 @@
+comparação,variável,método,valor,referência de tamanho,p_valor,veredito
+referência × controle,mean_L (entrada),KS,0.0700,D crítico 0.111,0.4549,sem mudança
+referência × controle,top1_label (saída),PSI,0.0556,faixa clássica: estável,0.6004,sem mudança
+referência × controle,"top1_score (saída, complementar)",KS,0.0400,D crítico 0.111,0.9705,sem mudança
+referência × produção,mean_L (entrada),KS,0.1633,D crítico 0.111,0.0007,MUDOU
+referência × produção,top1_label (saída),PSI,0.1148,faixa clássica: investigar,0.1089,sem mudança
+referência × produção,"top1_score (saída, complementar)",KS,0.0767,D crítico 0.111,0.3417,sem mudança

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 SETS = ["reference", "control", "production"]  # ordem fixa em tabelas e figuras
 SET_NAMES_PT = {"reference": "referência", "control": "controle", "production": "produção"}
@@ -57,3 +58,66 @@ def percentile_table(df: pd.DataFrame, column: str) -> pd.DataFrame:
         rows[name] = {"n": len(v), "mín.": v.min(),
                       **{k: np.percentile(v, q) for k, q in PERCENTILES.items()}, "máx.": v.max()}
     return pd.DataFrame(rows).T.astype({"n": int})
+
+
+
+# ------------------------------- Drift: KS e PSI -------------------------------
+ALPHA = 0.05                      # nível de significância dos alarmes (KS e PSI): alarme se p < ALPHA
+PSI_STABLE, PSI_SHIFT = 0.10, 0.25  # faixas clássicas do PSI (as mesmas da Parte 1)
+PSI_EPS = 1e-4                    # piso da proporção: evita log(0) quando uma categoria some
+PSI_TOP = 10                      # categorias: as 10 mais frequentes na referência + "outras"
+
+
+def ks_compare(ref, cur, alpha: float = ALPHA) -> dict:
+    """KS de duas amostras: D = maior distância vertical entre as distribuições acumuladas."""
+    ref, cur = np.asarray(ref, dtype=float), np.asarray(cur, dtype=float)
+    result = stats.ks_2samp(ref, cur)
+    n, m = len(ref), len(cur)
+    # D crítico (aproximação assintótica): acima dele, p < alpha
+    d_crit = np.sqrt(-np.log(alpha / 2) / 2) * np.sqrt((n + m) / (n * m))
+    return {"D": float(result.statistic), "p": float(result.pvalue), "D_crit": float(d_crit),
+            "alarme": bool(result.pvalue < alpha)}
+
+
+def psi_categorical(ref: pd.Series, cur: pd.Series, top: int = PSI_TOP, eps: float = PSI_EPS) -> tuple[float, pd.DataFrame]:
+    """PSI de uma variável categórica: Σ (q − p) · ln(q / p) sobre as categorias.
+
+    Categorias = as `top` mais frequentes da REFERÊNCIA; o resto vira "outras" (classes raras ou novas).
+    Devolve o PSI e a tabela por categoria (proporções p e q e a parcela de cada uma no PSI).
+    """
+    keep = list(ref.value_counts().index[:top])
+    ref = ref.where(ref.isin(keep), "outras")
+    cur = cur.where(cur.isin(keep), "outras")
+    cats = keep + ["outras"]
+    p = ref.value_counts(normalize=True).reindex(cats, fill_value=0.0)
+    q = cur.value_counts(normalize=True).reindex(cats, fill_value=0.0)
+    pc, qc = p.clip(lower=eps), q.clip(lower=eps)
+    table = pd.DataFrame({"referência": p, "atual": q, "parcela_psi": (qc - pc) * np.log(qc / pc)})
+    return float(table["parcela_psi"].sum()), table
+
+
+def psi_band(psi: float) -> str:
+    """Faixa de leitura do PSI."""
+    if psi < PSI_STABLE:
+        return "estável"
+    return "investigar" if psi <= PSI_SHIFT else "mudança"
+
+
+
+PSI_PERMUTATIONS = 1000  # sorteios do teste de permutação do PSI
+
+
+def psi_permutation_p(ref: pd.Series, cur: pd.Series, n_perm: int = PSI_PERMUTATIONS, seed: int = 0) -> float:
+    """p-valor do PSI por permutação: chance de o acaso, sem drift, dar um PSI >= o observado.
+
+    Mistura os rótulos dos dois conjuntos, sorteia de novo quem é "referência" e quem é "atual"
+    `n_perm` vezes e conta quantos sorteios dão PSI >= o observado. Semente fixa: resultado reproduzível.
+    """
+    observed, _ = psi_categorical(ref, cur)
+    pooled = pd.concat([ref, cur], ignore_index=True).to_numpy()
+    rng = np.random.default_rng(seed)
+    hits = 0
+    for _ in range(n_perm):
+        perm = rng.permutation(pooled)
+        hits += psi_categorical(pd.Series(perm[:len(ref)]), pd.Series(perm[len(ref):]))[0] >= observed
+    return (hits + 1) / (n_perm + 1)  # +1: o próprio observado conta como um sorteio (nunca dá p = 0)
