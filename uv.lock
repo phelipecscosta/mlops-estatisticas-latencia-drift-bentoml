@@ -785,7 +785,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mlops-monitoramento-inferencia-bentoml"
+name = "mlops-estatisticas-latencia-drift-bentoml"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

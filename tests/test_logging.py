@@ -52,6 +52,13 @@ def test_cenario_fora_da_lista_vira_unspecified(client, log_path):
     assert last_event(log_path)["scenario"] == "unspecified"
 
 
+
+def test_cenario_production_e_aceito(client, log_path):
+    # Parte 2: o conjunto "em produção" precisa ficar identificado no log.
+    # "Production" com maiúscula também testa a normalização do middleware.
+    post(client, headers={"X-Scenario": "Production"})
+    assert last_event(log_path)["scenario"] == "production"
+    
 # ------------------------------- Erros também são registrados -------------------------------
 def test_arquivo_invalido_registra_400(client, log_path, tmp_path):
     fake = tmp_path / "nao_imagem.jpg"

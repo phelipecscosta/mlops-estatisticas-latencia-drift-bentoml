@@ -69,3 +69,10 @@ logs/
 # JUPYTER
 # ==============================================================
 .ipynb_checkpoints/
+
+
+# ==============================================================
+# RESULTADOS DA PARTE 2 — results/ É VERSIONADA DE PROPÓSITO (evidência):
+# CSVs da coleta, figuras PNG, tabelas e resumo. Sem imagens de entrada
+# (geradas só em memória) e sem dados pessoais. O log bruto (logs/) fica fora.
+# ==============================================================

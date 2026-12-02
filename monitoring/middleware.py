@@ -8,7 +8,7 @@ import uuid
 from monitoring.logging_setup import LOGGER_NAME
 
 SCHEMA_VERSION = "1"
-SCENARIOS = {"reference", "normal", "drift"}  # lista fechada: qualquer outro valor vira "unspecified"
+SCENARIOS = {"reference", "normal", "drift", "production"}  # lista fechada: qualquer outro valor vira "unspecified"
 
 # Todos os campos do evento, na ordem do docs/crisp_dm.md. Campos sem valor ficam null:
 # toda linha tem as mesmas chaves, o que simplifica a leitura com pandas.

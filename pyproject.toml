@@ -1,7 +1,7 @@
 [project]
-name = "mlops-monitoramento-inferencia-bentoml"
+name = "mlops-estatisticas-latencia-drift-bentoml"
 version = "0.1.0"
-description = "Monitoramento de um serviço de inferência (ResNet-50 + BentoML): log JSON Lines de entradas e saídas e análise do /metrics"
+description = "Estatísticas de monitoramento de um serviço de inferência (ResNet-50 + BentoML): percentis do tempo de resposta e drift (KS e PSI) entre referência e produção"
 readme = "README.md"
 license = "MIT"
 # Só a família 3.11: é a única versão testada (lock mais simples e honesto)
