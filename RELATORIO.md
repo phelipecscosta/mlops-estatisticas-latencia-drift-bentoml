@@ -114,7 +114,9 @@ variável de entrada escolhida não enxerga. Por isso monitora-se ao menos uma v
 
 - **Medição otimista:** um pedido por vez, na mesma máquina (sem rede real e sem disputa de CPU). Com concorrência, o p95 sobe; na
   Parte 1, com 2 pedidos simultâneos, o `/metrics` indicava um p95 de cerca de 250 ms, ainda dentro do SLA.
-- **Latência depende da máquina:** os KS e PSI se reproduzem exatamente (sementes fixas); os tempos, não.
+- **Latência depende da máquina:** os KS e PSI se reproduzem exatamente (no teste em clone limpo, `drift_ks_psi.csv` e as
+  figuras de drift saíram idênticas byte a byte); os tempos, não: na mesma máquina, o p95 foi de 102,1 ms na coleta oficial e
+  de 137,4 ms no clone limpo, ainda dentro do SLA.
 - **Poucas fotos-fonte (7):** a referência é limitada; um conjunto curado maior a tornaria mais representativa.
 - **`mean_L` só enxerga brilho:** desfoque e compressão passam despercebidos; a nitidez (`sharpness`, já registrada no log) cobriria isso.
 - **Recomendações:** monitorar também a fatia de classes inesperadas ("outras") e de baixa confiança, que foi o sinal mais claro;
