@@ -1,0 +1,301 @@
+conjunto,ordem,envio,tipo,request_id,http_status,client_ms,inference_ms,top1_label,top1_score
+reference,0,724,normal,27569c2920c14ed39af4705b1d79dd0a,200,88.131,35.3,soccer ball,0.9978
+reference,1,327,normal,a1c5126c568741fc9d4c2391b620077b,200,70.053,38.3,tray,0.9882
+reference,2,874,normal,c7a63116c4184a528cb3e1870dbb058b,200,98.491,39.8,stone wall,0.2114
+reference,3,201,normal,8d5374c6e2534c118c1a9ee7b9330df2,200,56.542,37.5,trilobite,1.0
+reference,4,345,normal,d567a002709641058c159e0b34a21104,200,65.303,38.4,soccer ball,0.9959
+reference,5,707,normal,0d91bdb229ff4cdab645f8318bbb3c3e,200,104.881,43.6,trilobite,1.0
+reference,6,10,normal,9353907a44f347649f00fc91e30bbd4b,200,57.311,35.3,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1439
+reference,7,161,normal,a951275bd3ed437e9f9d9d63277c42a2,200,64.161,36.6,stone wall,0.1313
+reference,8,467,normal,3005b546833e47a3a082c4c6c28d9cce,200,92.095,44.7,trilobite,1.0
+reference,9,769,normal,c55def79595c4a758d1c56b7a3e74bab,200,82.649,37.8,trilobite,1.0
+reference,10,50,normal,13694e7167ef4f9f9b1c5071cbd19980,200,68.495,41.5,soccer ball,0.9987
+reference,11,866,normal,f840e3ba8ac8483494bbf94bacdcf4d8,200,105.581,37.3,trilobite,1.0
+reference,12,8,normal,b0eb66988cc3471a84d7fbff88b710ac,200,46.115,34.5,"mouse, computer mouse",0.5729
+reference,13,128,normal,fba31ec3aa5146f8a94dfb0d9f92a6c2,200,64.976,37.8,tray,0.7243
+reference,14,726,normal,b05c3264268b4e2f8a256569b6d31ca6,200,92.1,38.0,"mouse, computer mouse",0.4603
+reference,15,550,normal,d66804e8e7bb4cfa8b2368d694db74be,200,81.765,38.9,soccer ball,0.6748
+reference,16,81,normal,e2d87b1ad0a44573bc771dcae730d0b5,200,64.701,38.5,"seashore, coast, seacoast, sea-coast",0.5884
+reference,17,76,normal,8f99853e982f49018138fe3a8434f5b3,200,89.096,61.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9888
+reference,18,66,normal,6026029e07e14949868a8c57f54aece3,200,55.637,36.0,space bar,0.4591
+reference,19,507,normal,22ad3a6bdcfd41b584776706da030b2b,200,82.477,36.3,suspension bridge,0.1227
+reference,20,634,normal,300a1764f6d1494d9ee46450fbec9a75,200,81.222,41.2,"notebook, notebook computer",0.4124
+reference,21,359,normal,53a34c213b8c41fb85d5ae425d609f11,200,77.944,37.6,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+reference,22,376,normal,041d1fed188f4ff88d829d872858d665,200,80.284,41.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9995
+reference,23,546,normal,9df8524f5c174c53999e67bb1836eaa4,200,88.76,42.3,tray,0.9923
+reference,24,524,normal,aba5ff1bb32c41d692cc76895d31a198,200,85.809,38.5,trilobite,1.0
+reference,25,835,normal,e6a63450bda24a4aadfa9f9063cded11,200,106.809,41.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+reference,26,670,normal,055e2521ff004104b63dc77491864fde,200,78.287,37.0,"seashore, coast, seacoast, sea-coast",0.8038
+reference,27,590,normal,53e9bdabfeea4cdc953383eaf497c9e5,200,103.727,46.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9917
+reference,28,440,normal,a68111dfc7e147fcb79e985759a6850d,200,78.618,37.8,tray,0.6386
+reference,29,433,normal,d042c2fae6a44ae89dfb8b170d8700c2,200,86.746,41.3,space bar,0.2736
+reference,30,196,normal,1117fa21a76d4103a7436ee8d5bbc223,200,71.962,49.0,tray,0.9817
+reference,31,40,normal,758df0b314a9422b8c6caf6b8e083b64,200,47.165,34.1,soccer ball,0.9996
+reference,32,325,normal,97d8b126dabf4c1891cd486a2eeaebdd,200,67.324,36.0,soccer ball,0.9972
+reference,33,768,normal,adeddeabc68a43a9bc96a4fa589757b8,200,92.293,36.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9914
+reference,34,750,normal,d3ac059935ab43d98e76df8edfb8ad4f,200,90.575,37.6,"seashore, coast, seacoast, sea-coast",0.8085
+reference,35,295,normal,c36d8d596f074272ab347be856975973,200,68.97,38.2,space bar,0.5031
+reference,36,7,normal,fbf0c0d178d3445aad4b458c35632762,200,55.953,39.8,stone wall,0.5304
+reference,37,311,normal,4252c52b886b4ff2ab8d81c145ffac79,200,91.939,44.9,"notebook, notebook computer",0.2802
+reference,38,539,normal,5b7e030d3ca3473085bce66ae4e25e3d,200,71.631,38.3,"notebook, notebook computer",0.4179
+reference,39,177,normal,1e156adc7d414a95b73f6c9ca64bab40,200,178.448,36.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+reference,40,105,normal,e5cf25031c75452aa7c311bb82c615d6,200,50.32,34.4,soccer ball,0.9558
+reference,41,107,normal,2500974307424d24907c75adff2e6f66,200,65.881,37.6,"mouse, computer mouse",0.6432
+reference,42,296,normal,43f7f7ffeb984e0987aff981ea2c8a77,200,85.596,40.5,"mouse, computer mouse",0.4551
+reference,43,393,normal,84fd0033bd5a4c04b5ab5d1ae1fbea2a,200,71.462,36.3,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.2234
+reference,44,294,normal,5effa9d852b54d388eb487390ca7510c,200,64.056,35.7,"ballpoint, ballpoint pen, ballpen, Biro",0.8967
+reference,45,714,normal,ccbcfb5237b7493a93ff8366b04a3134,200,91.324,37.8,tray,0.9909
+reference,46,640,normal,5500ea25356a4105819a75350b5b5b3b,200,95.231,46.4,"hen-of-the-woods, hen of the woods, Polyporus frondosus, Grifola frondosa",0.3294
+reference,47,157,normal,222c31b92c8c48b490f92a0a3fe25ca2,200,68.181,37.3,trilobite,1.0
+reference,48,181,normal,4898469a6f294d15aee3322d326897a0,200,56.036,37.2,soccer ball,0.9998
+reference,49,638,normal,9f38e929c26a4ff5bc877f252652347e,200,84.596,38.7,"ballpoint, ballpoint pen, ballpen, Biro",0.9977
+reference,50,804,normal,25a261ddebfa4adcb80122239fb5453e,200,99.641,38.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9868
+reference,51,384,normal,8762d20bd8164f3cb168b82f4ea4e371,200,62.753,35.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9884
+reference,52,674,normal,2c04e403e34e4ee9bff45e8ece2faa9c,200,94.886,38.0,soccer ball,0.9989
+reference,53,367,normal,5af7030221ac40d79c483c7c98dbf699,200,85.042,41.9,tray,0.8644
+reference,54,315,normal,f2db72cf50e045a79203d63fc1645cdc,200,67.985,36.1,"notebook, notebook computer",0.3339
+reference,55,129,normal,5d84dab479194606acf55b98cae0f6bd,200,52.573,34.5,soccer ball,0.9674
+reference,56,198,normal,c1c17d176033449399329b6d9063ab21,200,71.039,39.8,"seashore, coast, seacoast, sea-coast",0.9042
+reference,57,513,normal,48f0cd667e874212b624595db321a42e,200,138.392,64.8,"seashore, coast, seacoast, sea-coast",0.5893
+reference,58,549,normal,af4d66b480004ac6ad77f9871899290c,200,77.51,37.1,"notebook, notebook computer",0.234
+reference,59,526,normal,bdeca1089005451fb7670ecabf56412e,200,72.195,36.0,tray,0.7548
+reference,60,508,normal,ff41d55572be468e93f72c4fa2b191e3,200,107.056,51.3,"mouse, computer mouse",0.7743
+reference,61,568,normal,4ca32f8610d44241950031d237cbde83,200,86.3,39.5,stone wall,0.5313
+reference,62,509,normal,de0502eb1b4240c897d27529bf4d25dc,200,132.256,64.6,soccer ball,0.993
+reference,63,255,normal,c30a59aa107a4d3b9229d41f770eaeb1,200,63.58,35.7,"seashore, coast, seacoast, sea-coast",0.5691
+reference,64,555,normal,1f0fec9a07954df4913c3887da2a86f7,200,87.323,40.1,soccer ball,0.8326
+reference,65,736,normal,bee82b168cc9488e8a1ea94c01f79398,200,86.295,39.1,"seashore, coast, seacoast, sea-coast",0.7504
+reference,66,109,normal,935e6dbb74934219824ede4723373e75,200,49.368,32.8,tray,0.813
+reference,67,95,normal,4a095dc4e60049d3bc0816dc8c868b4e,200,54.995,33.9,soccer ball,0.9177
+reference,68,349,normal,b209a31bc835478081538b8b95345451,200,64.861,35.6,"seashore, coast, seacoast, sea-coast",0.776
+reference,69,160,normal,b1b7383729d94e85ae1bf2d346469a9a,200,76.4,41.5,"ballpoint, ballpoint pen, ballpen, Biro",0.6834
+reference,70,460,normal,049b55d2c31a4cad958c90cfdcf6ff3f,200,75.354,37.0,trilobite,1.0
+reference,71,646,normal,7b5f140b95d945459f03dba742b5995f,200,80.865,39.2,trilobite,1.0
+reference,72,365,normal,be4a707771bb4c2c9ac20d8235db0189,200,83.106,39.4,trilobite,1.0
+reference,73,256,normal,9341d98080884f509ed608e7e89fd816,200,64.05,36.0,soccer ball,0.9813
+reference,74,332,normal,cbdc670ca98c4edaa1feed7f1e7c9df0,200,73.537,36.0,trilobite,1.0
+reference,75,675,normal,8f2d1da191d4465f848df36b7c4d7eaf,200,89.847,39.6,tray,0.9841
+reference,76,108,normal,29001d1001b349eb8d196a609773663f,200,67.953,39.5,tray,0.9839
+reference,77,429,normal,0db3dbd080e940bd876610607286e238,200,62.894,34.7,trilobite,0.9998
+reference,78,850,normal,cbc0db03614e48618efe53abff2f775e,200,91.591,37.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+reference,79,271,normal,ec1c2a0a9322470f93ee8356fc128abd,200,73.748,40.6,"sandbar, sand bar",0.5004
+reference,80,621,normal,ccf57a3d6e314963b17fc9d6d222e654,200,84.936,36.4,"seashore, coast, seacoast, sea-coast",0.8326
+reference,81,406,normal,36a1f0948f804571b4c889cdba9ed0bc,200,79.933,37.9,trilobite,1.0
+reference,82,872,normal,88b70f3c454242ed8fc19658643354a4,200,92.989,36.5,tray,0.9385
+reference,83,355,normal,84d2032541144b0a87d7a02922a701d3,200,62.877,36.4,tray,0.9359
+reference,84,244,normal,0d582df58e0040a2a55e55bab0c7fb99,200,63.336,35.7,soccer ball,0.966
+reference,85,720,normal,08c28a58e6bd4062a8257722a3235aaf,200,102.483,47.2,"mouse, computer mouse",0.6726
+reference,86,692,normal,7a22f73b6a7c447ebbb4b34549961522,200,86.211,44.0,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.2838
+reference,87,338,normal,fcc2c552855a4601a29b9db7f6420ec6,200,89.017,49.6,tray,0.9983
+reference,88,394,normal,1868ed29dce34f7a99b05435b512469e,200,75.636,36.9,soccer ball,0.9934
+reference,89,79,normal,eddf8f7fdd9c4b4693cd61081e916b49,200,50.83,35.5,stone wall,0.2679
+reference,90,280,normal,a7d663481e8c410e93eb9490af240ca2,200,64.887,42.1,tray,0.8354
+reference,91,847,normal,835d8e3e1d7c47bba23c74b941614348,200,100.072,42.0,stone wall,0.2614
+reference,92,829,normal,134ba593f1944da48d6ec25037ac8d35,200,83.867,37.2,tray,0.8677
+reference,93,483,normal,ef35c96e24a348e8818b8144b9fce138,200,63.901,32.9,"mouse, computer mouse",0.3415
+reference,94,725,normal,3a7b405212ab4b259d6ee6c516e7aea3,200,92.104,39.9,stone wall,0.4699
+reference,95,596,normal,7e38be5a961340f9a8b1ae24c31168ac,200,87.635,40.0,"seashore, coast, seacoast, sea-coast",0.5833
+reference,96,600,normal,3fb9e2313e294a17baf456598268dc2b,200,96.329,46.6,stone wall,0.3218
+reference,97,356,normal,efeacf4bdf3a4f179a7bfcc942c1246f,200,61.47,35.1,"seashore, coast, seacoast, sea-coast",0.7817
+reference,98,731,normal,3c3926c3bc534cd0a40fb45d385c0173,200,113.547,50.0,soccer ball,0.9911
+reference,99,75,normal,3c85e3f352ae49708e6281ce243e7456,200,59.913,39.7,soccer ball,0.9998
+reference,100,868,normal,851c0366829b4193a8b5012bb8fd70cf,200,87.338,38.1,tray,0.5344
+reference,101,34,normal,3e9b90b1c9d64446845ac68aa61340ee,200,60.666,37.2,"seashore, coast, seacoast, sea-coast",0.5956
+reference,102,419,normal,851057717b2d4bfc8289d4bbf19ebe5e,200,79.615,39.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9594
+reference,103,574,normal,5d30fd45549d48a0a33813506b10a8f8,200,78.147,36.5,"sandbar, sand bar",0.4812
+reference,104,242,normal,7dc0c8a762cb461e8b72637be06492b0,200,82.1,43.1,tray,0.9982
+reference,105,893,normal,737fee898dcb47be9bfcb33e9e3a3fcc,200,106.606,39.6,tray,0.996
+reference,106,207,normal,383bf3f4e93a487690c479c86e23cb0d,200,67.544,36.5,"seashore, coast, seacoast, sea-coast",0.9098
+reference,107,159,normal,5795eeb0f1174df88d11861bdcb37e4d,200,66.372,38.9,stone wall,0.4038
+reference,108,677,normal,27d02de59ccf4ab3b4cda7bde358260f,200,86.247,36.3,"sandbar, sand bar",0.6755
+reference,109,116,normal,52e81dd56bcd41e9a8fea8a06627668f,200,62.222,39.3,soccer ball,0.9934
+reference,110,322,normal,285c80f65ffa4716a61cb570e8d1df63,200,85.035,37.2,trilobite,1.0
+reference,111,381,normal,4feb135e1c8c4c37a7ff855563c191b8,200,64.506,37.6,trilobite,1.0
+reference,112,583,normal,0dedef5a1304446bbe482f60d91d4535,200,80.569,37.7,"sandbar, sand bar",0.7345
+reference,113,871,normal,2ce7e5c56846459db709e50d34113ee6,200,90.799,35.5,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1492
+reference,114,28,normal,dca67205ab404bcfb317f2f59af21b4b,200,54.426,34.9,soccer ball,0.9923
+reference,115,512,normal,0ef21fae269e43b89385821c016725af,200,120.848,58.4,tray,0.9873
+reference,116,469,normal,51a193bba7db40219f709d93aaeae9a3,200,85.163,38.8,trilobite,1.0
+reference,117,251,normal,98adb6dbcabb4845b0d63ad705ffb8b7,200,71.481,37.5,"mouse, computer mouse",0.8755
+reference,118,174,normal,33e1ead6edb2457da026f6a63c899a48,200,52.258,34.1,"mouse, computer mouse",0.3437
+reference,119,824,normal,83c5afc82e984da0bf433b5d17df0961,200,88.898,38.9,soccer ball,0.9849
+reference,120,153,normal,a7960ed9056f4afc947f87f32707d7cf,200,69.437,35.8,tray,0.9871
+reference,121,899,normal,e5af6d0b18dc455f856a67cccdc3dd4f,200,101.815,46.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9947
+reference,122,604,normal,fdf9ec9c87244aa9b2f6f58f0e591d2b,200,87.128,40.3,tray,0.9995
+reference,123,716,normal,ff870fe8d70d4c65a786f10d076e4419,200,97.241,37.3,soccer ball,0.9702
+reference,124,792,normal,3e57752de1484afa877f3f3adb522870,200,98.883,40.2,trilobite,1.0
+reference,125,544,normal,335c0e7c1b6a49da8134741497014793,200,79.774,40.2,soccer ball,0.9979
+reference,126,300,normal,6c2b1680753c4ec08f10be4a454eace1,200,67.34,39.0,"notebook, notebook computer",0.2749
+reference,127,317,normal,e4a0eed42d1047aeb36af364f7899dae,200,73.076,33.9,tray,0.9986
+reference,128,91,normal,78cc2e51a00543ce92bf5a23ae231bb6,200,65.984,38.4,space bar,0.2862
+reference,129,39,normal,e80afa833dc541acbbd88abc7116e323,200,67.237,40.6,tray,0.9886
+reference,130,472,normal,b731abba82fe4211b58fe337d5e37b8f,200,83.12,43.1,"mouse, computer mouse",0.4699
+reference,131,189,normal,b5e693fa89c243dfa40bb2543e97012e,200,69.69,36.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+reference,132,805,normal,6ab084fc21684a858ce9825910670297,200,99.434,39.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9989
+reference,133,361,normal,cc7b1edb375e493ebf467c678bf9453a,200,86.954,43.2,soccer ball,0.997
+reference,134,696,normal,a8534976a8c0432f9728ec7fbc2028e1,200,74.51,34.4,trilobite,1.0
+reference,135,575,normal,582ccb4da69848168d911a45c75bc70a,200,86.824,36.8,soccer ball,0.9984
+reference,136,263,normal,df430e4aacad4e2d9ac65c4b0af284e0,200,67.124,40.0,space bar,0.1914
+reference,137,267,normal,432a118becc04d7098549e4e3aab2a71,200,70.192,37.2,"mouse, computer mouse",0.6203
+reference,138,701,normal,ca3e2f755a5845bbb33884b311232415,200,77.25,35.8,stone wall,0.1017
+reference,139,228,normal,a0377df1a5de48f1a46e734c005ae59f,200,64.426,37.2,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1769
+reference,140,246,normal,1544733090b24525a03a5b83e918f9de,200,66.083,38.7,"shield, buckler",0.5771
+reference,141,629,normal,7bf22d426425489d839ca0274aa14343,200,90.813,41.1,trilobite,1.0
+reference,142,183,normal,d95ff76e33404c43bc42df6c1cc23bb1,200,61.426,37.3,"notebook, notebook computer",0.4152
+reference,143,215,normal,cfbe6e197de54c8b8c52a05d16820159,200,60.236,38.1,space bar,0.3477
+reference,144,841,normal,05e397bc04504913b9f6ca5ad527195e,200,96.903,37.5,trilobite,1.0
+reference,145,795,normal,0e548e9d041548768e1ef594b8ac141c,200,94.673,37.8,"ballpoint, ballpoint pen, ballpen, Biro",0.9992
+reference,146,351,normal,2157a2c486d04f328128562110584d0b,200,76.044,37.9,"notebook, notebook computer",0.3356
+reference,147,252,normal,fb530309447344e48f67bc1bebf12753,200,60.779,37.7,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+reference,148,210,normal,8fc249d388b64a9cba161e1f05778ae3,200,66.022,36.5,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1234
+reference,149,728,normal,29362c7d582a49c789140bd095c69348,200,89.924,36.4,stone wall,0.1701
+reference,150,165,normal,5146ec8ffb1d418fa196e6247757e4c2,200,65.924,38.7,trilobite,1.0
+reference,151,353,normal,35cae54fb565482b8c04da36089dd3c6,200,82.288,52.1,soccer ball,0.9959
+reference,152,682,normal,4a887adcc3fb478b9f5e53dc465b08cf,200,93.792,39.7,"shield, buckler",0.2356
+reference,153,767,normal,ae39c338dc8b47d490cddcfc5be1d323,200,79.628,36.9,soccer ball,0.9487
+reference,154,499,normal,d20ec3dd95cc431aa89a008229752184,200,89.196,39.4,trilobite,1.0
+reference,155,172,normal,c594ddb54e874675802bc92f3c2fba08,200,73.388,39.2,tray,0.9884
+reference,156,208,normal,d6bea2f9bb5541bfb2f84e76e2e1eebc,200,69.622,37.2,trilobite,1.0
+reference,157,656,normal,4f814f2b99d44d09a910b5374550ff78,200,88.17,42.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9979
+reference,158,708,normal,3a5b52d17ac34123b89eecf9cc8368ef,200,95.302,39.6,"seashore, coast, seacoast, sea-coast",0.5687
+reference,159,408,normal,d6ef975b4165428e83f98a6bdd7f07e4,200,77.434,38.6,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1274
+reference,160,588,normal,98542079dfc54f6f80c9022db5ce648f,200,93.887,40.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9856
+reference,161,461,normal,6c4d65d66f8b496da41d66405a5e9231,200,91.519,49.0,"notebook, notebook computer",0.2549
+reference,162,441,normal,24d50ad4a03a4f1d9e7ce66bac4d8bda,200,73.756,38.1,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.2064
+reference,163,689,normal,b5e15de9013f47b9999f5ec45057ede0,200,106.393,44.4,"ballpoint, ballpoint pen, ballpen, Biro",0.9695
+reference,164,628,normal,80f8b85c625943d4b5b67f6560381322,200,73.797,35.3,"ballpoint, ballpoint pen, ballpen, Biro",0.9996
+reference,165,558,normal,24e38cf56d064eca85af5e15fae201b5,200,77.6,36.4,suspension bridge,0.1252
+reference,166,511,normal,a66eab6c737642b88c6749086c30dfa4,200,130.633,55.4,trilobite,1.0
+reference,167,314,normal,d33b815bd52a42d0874fc9e623de56c3,200,65.1,36.1,tray,0.9991
+reference,168,266,normal,7104fd7cc11944a389401eb9c321d6fe,200,76.301,40.5,"mouse, computer mouse",0.3738
+reference,169,285,normal,3f78a791f26444f1b3169887274f8471,200,62.853,36.2,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1273
+reference,170,363,normal,aa72adb00e6a46f8bf13fbfc2fcd12b8,200,63.234,35.7,stone wall,0.0973
+reference,171,103,normal,bfccaf23f69e43dc94f47b3415bc1e53,200,51.724,36.0,soccer ball,0.9913
+reference,172,243,normal,16fd6623959b4ba48813c88b55dccf5c,200,59.148,36.3,soccer ball,0.8902
+reference,173,239,normal,458b8243489b47a2a92b5375a8b9dfe4,200,70.903,36.1,stone wall,0.1778
+reference,174,657,normal,ed3fde3bdccd4dc0b15928d3d07fcf45,200,81.849,36.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9996
+reference,175,570,normal,fe4152e1434442909ca59a596e647e21,200,96.254,40.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9995
+reference,176,297,normal,b7ebc88fa9664427b4dd495cf9332c97,200,71.141,35.8,trilobite,1.0
+reference,177,641,normal,574636dad30e4ead8d949da22c59032e,200,88.945,38.5,"seashore, coast, seacoast, sea-coast",0.8693
+reference,178,616,normal,d19fc9dcb0b7414b86cce30a279e2961,200,89.531,36.0,trilobite,1.0
+reference,179,275,normal,12b34605aa344ba5b42607a43f8b6a64,200,70.514,36.1,soccer ball,0.9774
+reference,180,0,normal,22aaef59aa134ec4a9181e55a5ce4da9,200,2119.435,35.4,trilobite,1.0
+reference,181,609,normal,536cd1f3125b4ef6971e0374f5b09e50,200,86.728,40.2,soccer ball,0.9984
+reference,182,494,normal,034903f8850145aa94f0d91fd9fd7167,200,67.659,34.6,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1028
+reference,183,417,normal,bb82638d1e9342cda4efa321be94c8ab,200,84.441,43.1,soccer ball,0.9997
+reference,184,425,normal,4cc956444bae412bafb9fed8861353c2,200,76.072,37.0,"mouse, computer mouse",0.4956
+reference,185,219,normal,55fd91aae4304bcda42ce9914007c959,200,76.664,41.3,tray,0.9856
+reference,186,591,normal,9a628cc8ff48493292a3638a537fc289,200,76.68,37.5,"notebook, notebook computer",0.2162
+reference,187,739,normal,b05aabdb2c9e4855b7a2bb511075a491,200,87.955,38.4,soccer ball,0.9908
+reference,188,324,normal,d87291318e3e4c528df86a382d70d78d,200,71.3,40.6,rugby ball,0.666
+reference,189,566,normal,764852a34ffe4a40ac8fe0e563391666,200,85.474,37.5,"seashore, coast, seacoast, sea-coast",0.4664
+reference,190,627,normal,9e1ec5bc61be4ce0879eb61b7b3014ea,200,75.805,37.7,soccer ball,0.9909
+reference,191,618,normal,d86866eabec2416e84eef99ae5e9d5b6,200,87.574,36.8,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+reference,192,63,normal,d501b303a4944f4bb85ac12d30358907,200,57.238,37.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9997
+reference,193,636,normal,64a1a78e26aa428495096f90f9bc4c46,200,89.372,38.6,stone wall,0.6139
+reference,194,374,normal,95e754b114b146c8ae0ef331be44c6b2,200,99.275,61.2,"shield, buckler",0.7186
+reference,195,310,normal,6e9446baa0004e11b923bdcc4306e0c3,200,76.824,37.7,"ballpoint, ballpoint pen, ballpen, Biro",0.991
+reference,196,492,normal,60d7bf5a783047a49492afdb99f8b3b3,200,77.383,38.2,soccer ball,0.9979
+reference,197,89,normal,26ea083f9fe24ae886bfc44ca4602674,200,63.672,40.0,stone wall,0.1611
+reference,198,348,normal,3eccecf221184c9484b64be3e1faad76,200,74.39,36.3,soccer ball,0.998
+reference,199,730,normal,05472d7fe01e40fb8fb9b674e8cb630a,200,90.663,39.5,tray,0.9984
+reference,200,642,normal,01a2479e478e4057aee4def77a023d65,200,79.782,35.6,tray,0.8925
+reference,201,680,normal,bb6d5744d6684de2b7f329a4c8d58094,200,81.616,36.6,tray,0.9723
+reference,202,514,normal,dc275f6016684da292895bd2bbca5bcd,200,117.078,59.6,trilobite,1.0
+reference,203,718,normal,f0d9afb82737493882985e0d000b6076,200,100.93,47.7,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+reference,204,760,normal,8b83338bd8944a3387832cf06db6a9cd,200,92.835,41.3,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1509
+reference,205,205,normal,9faa8ddaa2d648ec819c1c3056f6ff27,200,74.14,39.5,tray,0.9931
+reference,206,282,normal,21494a08b4b74f19b8d8ae9a55c79bea,200,63.46,39.8,soccer ball,0.881
+reference,207,772,normal,85bdcadcbe414ad8a8279d0441ccf4f0,200,81.61,36.9,tray,0.9942
+reference,208,33,normal,6631ffafe84c4c00a27febb0f376c6ce,200,49.699,36.5,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1336
+reference,209,397,normal,1861729d0dce44c18e99d87f847fe646,200,77.798,37.7,tray,0.9974
+reference,210,404,normal,f918d78e324f4bf89cc739226a0be341,200,67.563,35.2,suspension bridge,0.4507
+reference,211,653,normal,3dbfdc8b348446d0a524e9f3a4f9c954,200,77.585,39.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9942
+reference,212,493,normal,20b37b50f3fb4789acc74fc06d9a816c,200,75.332,36.4,tray,0.9307
+reference,213,463,normal,d7be7bdde3824e88aaff30ca0d412ff2,200,103.551,49.9,"laptop, laptop computer",0.2681
+reference,214,14,normal,7a3bffa2efb44fb3801130f53cc2cd91,200,65.586,38.6,"notebook, notebook computer",0.4429
+reference,215,860,normal,3f8a483e642e41d7bc6e37f39d27d7f9,200,120.93,57.1,"sandbar, sand bar",0.5186
+reference,216,341,normal,52e871a456e149cfbe0efc28e0f67b12,200,77.819,40.6,"notebook, notebook computer",0.3816
+reference,217,497,normal,2cd5ef9e8ccd4f71ba1170eebd268d3c,200,69.649,38.1,tray,0.9035
+reference,218,54,normal,1bb67cbdb2e54715b84146a7ddda5340,200,64.105,37.8,"seashore, coast, seacoast, sea-coast",0.67
+reference,219,599,normal,225ee73fbaff4f0ea32c89452870b10c,200,84.744,40.3,"seashore, coast, seacoast, sea-coast",0.8954
+reference,220,536,normal,1e28f8646fcf4d27ba9ce9a2d3392eba,200,78.757,37.6,tray,0.9722
+reference,221,584,normal,33ad6aef427e4b1284fa712fa66be2a7,200,86.545,38.8,soccer ball,0.9957
+reference,222,176,normal,3d533264fd274e6bb33c2f698cd63eb8,200,60.785,35.2,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.0711
+reference,223,631,normal,9bd66183436b44e48a8532508beb596c,200,78.249,37.1,soccer ball,0.9983
+reference,224,56,normal,03ce5bc213434d71862135459e7d35a2,200,50.29,36.4,"sandbar, sand bar",0.5237
+reference,225,62,normal,c0a9a3e01265446da447e42b06bae125,200,56.451,36.0,"sandbar, sand bar",0.7922
+reference,226,270,normal,9f529b2c021b40d5b0820fdff2551e7f,200,84.006,38.3,"ballpoint, ballpoint pen, ballpen, Biro",0.9903
+reference,227,262,normal,8aa0d38346b941df957ddfd33dc3345b,200,77.218,36.3,"notebook, notebook computer",0.4133
+reference,228,892,normal,72a4714c229b4aacbaaa7f9707da1729,200,108.26,42.3,stone wall,0.2645
+reference,229,807,normal,af12323072c743f887157084c95f95f3,200,82.992,36.6,"notebook, notebook computer",0.2108
+reference,230,2,normal,2bc4740066674cf794c0fc96c53acb3b,200,45.295,34.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+reference,231,164,normal,1e62979f66f34ca4b1b1d337a8ac4024,200,55.851,33.3,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1284
+reference,232,235,normal,c10446337ef54536b2f86c6006f5c569,200,67.125,38.3,stone wall,0.1105
+reference,233,298,normal,78ec0b58cebc44f8bb6ba11b2817e43d,200,62.344,36.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+reference,234,793,normal,0eee312f4ccd47a19035ef96475bda19,200,99.655,37.8,trilobite,1.0
+reference,235,416,normal,e2f3ac140d3b4716a87d70bdaa0bd948,200,106.35,52.6,tray,0.989
+reference,236,598,normal,8b8876778e5b49c99273407dfc27b71b,200,86.908,40.2,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1132
+reference,237,278,normal,c04aef0c7cc9404cb1839bba86bc5c0b,200,60.68,33.8,tray,0.9968
+reference,238,647,normal,24e70323b4384584b3a81312c44b33cc,200,76.712,37.4,tray,0.9854
+reference,239,234,normal,0a6403caf23441968dd1df163c310bcf,200,73.14,38.8,"seashore, coast, seacoast, sea-coast",0.6582
+reference,240,547,normal,cc6af9ba212943828abd3298ce310c48,200,80.85,38.2,trilobite,1.0
+reference,241,202,normal,0253d97711f74240899580eba97cd7d6,200,80.294,45.3,tray,0.9844
+reference,242,412,normal,8be36903cab0459a820e327a8e1a8cc8,200,82.875,39.0,stone wall,0.214
+reference,243,132,normal,72edffdaf5314572a25a351ec40f5962,200,53.592,36.8,soccer ball,0.9937
+reference,244,222,normal,a8e6529d0e4d4d87a0c03cb403c409b3,200,64.325,36.9,"sandbar, sand bar",0.9362
+reference,245,875,normal,31de944120ad43ebb44bd1b2212a19e2,200,98.769,36.8,"mouse, computer mouse",0.7575
+reference,246,156,normal,482f32b6ecb141758162711014ae602a,200,61.812,38.4,"seashore, coast, seacoast, sea-coast",0.8459
+reference,247,140,normal,a09217274859444ca9eb9a88546ec090,200,61.452,33.3,"seashore, coast, seacoast, sea-coast",0.7258
+reference,248,402,normal,4b461cd312234fba9043e6b7c4c15ccc,200,71.391,37.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+reference,249,248,normal,80f6093fe08a4ca3affd6df46174611d,200,76.296,41.6,trilobite,1.0
+reference,250,232,normal,4b9e9fd2523e4f5297d4efb8561761ba,200,74.521,38.8,soccer ball,0.9985
+reference,251,190,normal,4d9fc536ff8e4590ac88c651d73afbde,200,79.934,41.3,tray,0.9993
+reference,252,283,normal,c0381a0c34134a32b35d87ae6e3b83f1,200,65.146,40.0,trilobite,1.0
+reference,253,717,normal,87f25361c8fc4994a696607454d49f95,200,85.183,39.3,space bar,0.236
+reference,254,216,normal,b55ac0e7fc244c34aeaecbcc57bacf8d,200,62.071,35.8,trilobite,1.0
+reference,255,304,normal,df94d4ee054949bfad3bc19a9058163c,200,57.816,33.8,trilobite,0.9999
+reference,256,19,normal,fad049c358f34b838b8e373c0749dbc9,200,63.698,40.1,tray,0.9306
+reference,257,858,normal,fd7adc4ac04a4d1fa1e5ba124f6271ef,200,86.715,37.7,"seashore, coast, seacoast, sea-coast",0.7909
+reference,258,136,normal,fdeb79bbc7444238add6a4b0f6f3ce8c,200,53.938,36.2,"seashore, coast, seacoast, sea-coast",0.93
+reference,259,286,normal,6d1d9b45b126488eb35adc23e8232ace,200,66.044,36.2,tray,0.9987
+reference,260,430,normal,aeb92033ee9f4908a9e288757dbb5b23,200,83.65,41.2,soccer ball,0.9864
+reference,261,18,normal,817bb1a18eaf452a91ea458de129bbff,200,51.766,35.1,"pot, flowerpot",0.1822
+reference,262,556,normal,bbc56e95c8e648918d0e8c3238f9a363,200,89.92,41.4,space bar,0.3369
+reference,263,552,normal,5ad0d017f90247dcaa3db8cde66e1771,200,82.855,37.6,trilobite,1.0
+reference,264,815,normal,49c017d5765f479382baf9fc9c3d69a7,200,105.292,39.4,soccer ball,0.9992
+reference,265,741,normal,6e360ae2d66b4f4ba4e8798dcbd7b734,200,108.447,49.8,"seashore, coast, seacoast, sea-coast",0.7921
+reference,266,759,normal,dacc93309f9340c2a0a07f7f2d8ec00e,200,81.035,36.5,suspension bridge,0.1262
+reference,267,557,normal,8b6fb72d7b0440cea09b11c4b5bb90df,200,83.405,36.3,"ballpoint, ballpoint pen, ballpen, Biro",0.9977
+reference,268,131,normal,e47b1f7e1bd643ed9f91bcb7bf3c4ba4,200,63.81,35.1,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.15
+reference,269,615,normal,697935fcff1944a4a914a23a65a3ab6e,200,90.191,47.4,tray,0.866
+reference,270,573,normal,d7f36b58cdb2429a86162676cf5dfaaa,200,71.057,35.5,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1165
+reference,271,170,normal,ffa7b190fad14c40872a6e95af2bbdca,200,55.898,37.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9891
+reference,272,734,normal,de617b6583ae4dd3b287837411cd248f,200,78.031,35.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9976
+reference,273,382,normal,bf697a25e9174140940dd8b124444e1e,200,85.815,42.4,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+reference,274,712,normal,b169dff6fafb4bff88aed7c6bc7d6d70,200,87.778,38.0,trilobite,1.0
+reference,275,770,normal,b0aeeca77b674c1eba5b648b29081086,200,94.226,38.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9877
+reference,276,333,normal,1b25ec062ed14b7cb0e9ec7d5effc8ce,200,88.579,47.4,"ruffed grouse, partridge, Bonasa umbellus",0.1423
+reference,277,482,normal,0cdae7f776d942d08cdce7f76820bedb,200,81.3,38.5,stone wall,0.2029
+reference,278,83,normal,70e15a7ad76f4429a79bf35b28c16f77,200,68.637,40.3,soccer ball,0.9839
+reference,279,625,normal,1261d1b44494469fb3b9cc2f342925e6,200,91.42,39.6,"seashore, coast, seacoast, sea-coast",0.8805
+reference,280,601,normal,14000b13407f4debabb6e70e57f5c91a,200,91.475,38.8,soccer ball,0.9995
+reference,281,70,normal,e90f8fcae91e4e9eb12e17eb6193db2b,200,59.843,35.5,tray,0.8582
+reference,282,145,normal,148ceedcd41e4b5b81c7720f063f9991,200,70.646,38.9,"mouse, computer mouse",0.4187
+reference,283,562,normal,e2ad9b8709254f1e9b1e21ca87ccd7c4,200,81.748,43.8,trilobite,1.0
+reference,284,475,normal,b8b651eb3e334f4684128f22f18f4547,200,74.005,36.4,"ballpoint, ballpoint pen, ballpen, Biro",0.998
+reference,285,257,normal,7aa36bd57c7643ed8432bbfcfc20a58b,200,83.605,45.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+reference,286,180,normal,35420b0b2db7411ab1c69453e2aa8852,200,80.278,46.2,"laptop, laptop computer",0.317
+reference,287,582,normal,345f8132a9e4486b979cb2580d97aa8e,200,76.546,34.9,"mouse, computer mouse",0.7847
+reference,288,523,normal,edf2c0c26802466181d0600b829cb231,200,94.09,47.9,"shield, buckler",0.5009
+reference,289,241,normal,f458ec51e9c3424ba4c8d7882c936dbe,200,88.888,49.4,stone wall,0.5707
+reference,290,24,normal,afbae54e3cc241bfb866401296c01726,200,63.907,37.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+reference,291,72,normal,de0e0bd08cd64eb591e2ebf921c01581,200,68.349,42.6,"mouse, computer mouse",0.6502
+reference,292,187,normal,1db7d185d7254c789cb590a68e8bdca4,200,71.641,38.1,trilobite,1.0
+reference,293,377,normal,fe8b0ed514c248f39f9ad4ddc9f7fb75,200,82.311,40.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9828
+reference,294,870,normal,12e7c2f46fa34d8397432bd48f104068,200,83.681,35.5,soccer ball,0.9949
+reference,295,16,normal,91a35dea3c514185b8c5b26f6c32382b,200,55.286,32.8,"ballpoint, ballpoint pen, ballpen, Biro",0.9995
+reference,296,521,normal,b3d514146a9c4f3490ff55272b415d37,200,102.398,43.2,tray,0.9965
+reference,297,749,normal,f891ac91419f4daeb9422fba9de1689c,200,107.105,46.1,"mouse, computer mouse",0.5378
+reference,298,560,normal,ea838a02b7ab46d4a266363a9116793b,200,87.855,38.7,trilobite,1.0
+reference,299,844,normal,e7f9ef7fad4043e3b189b1421f73f8a7,200,100.277,37.6,soccer ball,0.9996

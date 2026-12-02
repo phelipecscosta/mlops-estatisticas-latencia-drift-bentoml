@@ -39,6 +39,10 @@ all: setup test
 load *args:
     uv run python scripts/generate_load.py {{args}}
 
+# Parte 2: envia referência, controle e produção (300 cada, um por vez) e grava results/*.csv. Ex.: just collect --n 100
+collect *args:
+    uv run python scripts/collect_sets.py {{args}}
+
 # Acompanha o log crescendo em tempo real (Ctrl+C para sair)
 [windows]
 tail-log:

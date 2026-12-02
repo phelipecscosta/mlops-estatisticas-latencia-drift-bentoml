@@ -1,0 +1,301 @@
+conjunto,ordem,envio,tipo,request_id,http_status,client_ms,inference_ms,top1_label,top1_score
+production,0,877,normal,14b1d405823347dc94d284aa495efb96,200,111.828,45.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9988
+production,1,413,normal,e8d11a47303c419bba1c2fcb3e7446f7,200,65.122,36.7,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+production,2,697,normal,e0539b4adb7f416fa92df2142a514c4b,200,88.397,39.7,"seashore, coast, seacoast, sea-coast",0.4869
+production,3,115,normal,d25cdda99832432b832bbb5f6ea1a4c1,200,58.873,36.0,soccer ball,0.9998
+production,4,533,normal,b925cc352e0d42f7908ffb332e3ba50e,200,89.538,44.2,trilobite,1.0
+production,5,655,normal,a590d4b3c1ea4bf1bfb0ec85ca0f81bc,200,92.211,38.8,tray,0.8951
+production,6,3,pouca_luz,d3fc97cf548b4eae8830513838c95d98,200,56.947,36.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9988
+production,7,52,normal,53fe813368b94b34b90b4ceacc5daee5,200,59.885,35.8,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.2483
+production,8,69,normal,519c9bab68e64cc2af5ed33648fe4371,200,55.692,37.5,trilobite,1.0
+production,9,504,normal,21c69d158ccd4127b02458aeb5a34b9f,200,98.894,42.3,trilobite,1.0
+production,10,478,normal,2c88d1dabf6948a98026ffab1cd4374c,200,69.326,34.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9951
+production,11,765,normal,3b39182ccaf94a5392fd3b6fca541050,200,95.348,40.8,"sandbar, sand bar",0.4486
+production,12,695,normal,14899080ce484fc3add387025b2cb15a,200,93.623,41.6,soccer ball,0.9976
+production,13,106,normal,f73b48a5b26e4395b4e27f74a08cb702,200,69.234,38.6,tray,0.9061
+production,14,819,pouca_luz,27adcd44f33a482692b2cb86ef58a76d,200,88.916,37.3,trilobite,0.9998
+production,15,891,pouca_luz,3e3e330b64514c03953b129d4adf029b,200,101.562,41.9,"mouse, computer mouse",0.7488
+production,16,306,normal,0e3b507ad3724fd5bbeb88e0854ebc42,200,79.355,41.8,tray,0.9863
+production,17,58,normal,1498557b0c234b41a030a996f5b6f3d5,200,65.586,40.0,"mouse, computer mouse",0.9641
+production,18,418,baixa_res,ae1205de6fc342f48592f8e00dccc041,200,59.114,36.8,"laptop, laptop computer",0.1417
+production,19,318,normal,42ffb4f860a14311a6237654ee10a8c2,200,72.929,42.9,soccer ball,0.9976
+production,20,110,normal,36b9066da1db4a88a930359f6093e242,200,64.388,36.8,"notebook, notebook computer",0.3755
+production,21,369,normal,3598b9b319b64e7da904f1786f08b7c8,200,63.605,35.7,trilobite,1.0
+production,22,551,baixa_res,0cc2e59105544b5e92263d621a5cea94,200,67.842,35.4,"laptop, laptop computer",0.319
+production,23,15,pouca_luz,4dd248c4b13e41b99d29bf4e0c844aa6,200,70.61,38.2,soccer ball,0.9988
+production,24,719,normal,188cbaafa96146e8b8b7e521a27fbe84,200,85.744,37.4,"ruffed grouse, partridge, Bonasa umbellus",0.1203
+production,25,390,normal,2d51a974f50d4ef9a4b84f7d8f7a9772,200,86.564,45.4,trilobite,1.0
+production,26,259,pouca_luz,39550fa1bd1e46efb4a80e4ca1cb50ea,200,76.873,39.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9968
+production,27,391,pouca_luz,0085536a245d47deba37539b26842907,200,70.639,37.3,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.0451
+production,28,873,pouca_luz,247f555e717346c9a10b32f3410390e2,200,83.324,35.5,trilobite,1.0
+production,29,466,normal,77381499d3784cd6a790b6f5a0eca150,200,87.531,42.3,trilobite,1.0
+production,30,169,normal,7ed7cd91dc3b4f0897c7a688614a11d7,200,65.826,36.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9997
+production,31,47,pouca_luz,77018c8e8ed145c2a6de185111bd20e8,200,58.286,37.9,"mouse, computer mouse",0.4965
+production,32,114,sem_conteudo,a8cc8b9d015947198677ead298686975,200,59.039,37.7,kite,0.1102
+production,33,658,pouca_luz,b5bfeba425344560a22a3996f1adb752,200,88.879,38.7,"sandbar, sand bar",0.4638
+production,34,516,sem_conteudo,f3597d85f32f47c99effc8a01ad4d02b,200,124.742,53.3,kite,0.1029
+production,35,715,comprimida,f89ffd2b3dcf4f78a3f47432c693ea6e,200,100.82,39.4,space bar,0.4892
+production,36,890,pouca_luz,44dc0b85a0554a3699e8e52086d30e91,200,96.011,40.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9996
+production,37,798,borrada,6e3c9cde67c94fca9e34a5d07b3a0e4b,200,87.449,35.5,"seashore, coast, seacoast, sea-coast",0.3043
+production,38,651,baixa_res,12ee6204380f49abb22df6f11bd4cfd9,200,74.693,37.6,"seashore, coast, seacoast, sea-coast",0.9092
+production,39,505,normal,b0e9eba944f04bc1afa330fb301b7d68,200,72.897,39.5,soccer ball,0.9948
+production,40,102,pouca_luz,d819157f225d49b4879fe293cc1f322c,200,51.981,36.8,suspension bridge,0.1212
+production,41,791,baixa_res,93f20a26d8d444759ae6ba01fe5822e9,200,81.24,38.1,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.0772
+production,42,143,normal,b75e79c592d8413784ec7ba8dbfe7225,200,68.154,36.4,"seashore, coast, seacoast, sea-coast",0.8845
+production,43,163,normal,0ee9db1163bf43238bf4c6109c460251,200,52.866,34.1,soccer ball,0.9976
+production,44,292,normal,da3e9f891709411eb7ab8587a1d2efd0,200,74.291,38.1,"seashore, coast, seacoast, sea-coast",0.9027
+production,45,528,normal,2d8c15ce7ed24953b7b3e483062d3469,200,94.061,41.8,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+production,46,99,baixa_res,aad9b7518b0649a9b55b2a3b44956213,200,49.19,35.4,"ballpoint, ballpoint pen, ballpen, Biro",0.9986
+production,47,86,pouca_luz,b152ea05024344b4a046419e822a4c56,200,66.69,39.1,trilobite,1.0
+production,48,12,normal,7a8f85ded7b74eb5821acd55131e24c9,200,59.759,38.6,soccer ball,0.9947
+production,49,111,normal,aded389f50f34bc4911f1a688c58a346,200,73.001,40.0,tray,0.9957
+production,50,710,normal,b2c2c77cd00b4b48b769437c286fe82f,200,98.376,40.5,"ruffed grouse, partridge, Bonasa umbellus",0.2783
+production,51,93,pouca_luz,7702b3b0dec54bc180b49a2850293f09,200,54.677,34.2,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1647
+production,52,80,normal,a5a6ad0a715443e2b5dd704a154db702,200,55.481,36.0,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1648
+production,53,851,sem_conteudo,b1b76f2d4c56415494b830d23ab91248,200,94.154,40.5,kite,0.1026
+production,54,200,normal,89127c48532b43bc862760ed2c6072cb,200,73.853,42.0,tray,0.9241
+production,55,473,comprimida,9fb2adf9b7e14117b88758bb4ea7b3d4,200,81.837,43.4,"seashore, coast, seacoast, sea-coast",0.9655
+production,56,378,normal,cbae7b0ee2e141f2aed137a650e20182,200,73.565,34.7,stone wall,0.2394
+production,57,446,normal,6d308d888b5f4852882a89669683ba53,200,80.932,37.9,trilobite,1.0
+production,58,227,normal,645d98f40ba64822a557ebc9c62abbe3,200,62.227,34.8,"ballpoint, ballpoint pen, ballpen, Biro",0.9974
+production,59,60,comprimida,c9483c10a4c040a883748088e54fbcc7,200,59.207,35.2,"seashore, coast, seacoast, sea-coast",0.8543
+production,60,840,normal,ea80c1fa7a4941fe8c3ea4b1aac8988b,200,118.471,46.8,"notebook, notebook computer",0.2186
+production,61,672,normal,9041187df37046d8a1003156a0be7719,200,79.62,39.8,soccer ball,0.9954
+production,62,895,pouca_luz,efbfb12d678b4404b4352cde80f548ad,200,99.062,40.7,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1172
+production,63,608,pouca_luz,4cdf8a8e871a4d7ca9eb36acd328d11a,200,95.1,42.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9938
+production,64,735,pouca_luz,0f5a9789b7b34c3281dea5e9f90cf5a9,200,82.148,34.8,"mouse, computer mouse",0.4064
+production,65,344,comprimida,2d544e37c0fb4f8fac46c3a246f392f9,200,68.424,35.9,soccer ball,0.9891
+production,66,500,normal,6733885e3dad4382bf555dd1fcae97d9,200,94.257,56.6,tray,0.8907
+production,67,357,normal,3cb17989f6554bad82287c1015a0a754,200,81.406,36.4,"seashore, coast, seacoast, sea-coast",0.5423
+production,68,480,pouca_luz,b289bedb3fa44ccd83084c4f8d191b85,200,69.87,37.4,"laptop, laptop computer",0.2952
+production,69,85,normal,5fdfe545e9ab455f809c5ca69a8e7f44,200,52.335,36.2,stone wall,0.2081
+production,70,669,normal,1f219f85def342e28f9256a3f66c21e9,200,95.412,41.2,soccer ball,0.9809
+production,71,766,normal,27dfbbb3e6b84cf19f69493e5f6b7bf8,200,100.394,43.8,soccer ball,0.9912
+production,72,613,borrada,5ca333cb52ef4e808002f6288ddecd92,200,101.409,40.9,"notebook, notebook computer",0.32
+production,73,331,normal,f4e61f6571a54d32960681c4da2b4ec2,200,67.41,34.8,"mouse, computer mouse",0.8018
+production,74,173,pouca_luz,f4a23e8b20ca48558452941f0a383834,200,96.359,54.2,trilobite,1.0
+production,75,470,normal,d20b271035ae4033be1d6170bf2dff1c,200,87.608,41.6,"mouse, computer mouse",0.9533
+production,76,529,normal,cd7fce2b69f841fa8798026f11a55224,200,92.7,40.8,trilobite,1.0
+production,77,569,normal,e74a27bf70994467af2ee4ad5fb2c8ea,200,73.689,37.9,"mouse, computer mouse",0.8612
+production,78,554,normal,d5b8d859d1b94f3c93e5713948e49b04,200,89.138,42.5,"seashore, coast, seacoast, sea-coast",0.764
+production,79,751,normal,7bc00d2989ee43d89787e6c61028738e,200,100.095,37.1,trilobite,1.0
+production,80,705,normal,22a2dfe3796e42839fd41615cd4c583e,200,95.673,40.8,space bar,0.5167
+production,81,654,normal,b5f8836026ff4dda8b6c1ffd9aac0002,200,83.367,39.0,stone wall,0.0655
+production,82,151,pouca_luz,9c33f056ecd64919b15131a57f7fa471,200,64.472,36.1,trilobite,1.0
+production,83,626,normal,509e0e2b1c494beba16e07c1f4d72351,200,88.119,37.7,"ruffed grouse, partridge, Bonasa umbellus",0.1691
+production,84,711,normal,ff0f885084bf4ecca4ec99a024f8b216,200,91.579,36.0,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+production,85,781,normal,d1968bf2aa684688b7d6ffbc922b4a1b,200,95.452,39.7,"ballpoint, ballpoint pen, ballpen, Biro",0.9863
+production,86,801,pouca_luz,d58da6bbb56540c39768cd111efdc4a5,200,103.943,42.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9988
+production,87,543,pouca_luz,508e649dd79f4447a3a6445e2e59e654,200,79.643,41.6,"notebook, notebook computer",0.3092
+production,88,46,normal,d5662260ab4046739428a07af57e2fdd,200,60.216,37.3,"mouse, computer mouse",0.7261
+production,89,264,normal,81b705970c93486b8edbd3ad825cc5d5,200,67.06,38.4,"seashore, coast, seacoast, sea-coast",0.6985
+production,90,788,normal,4ea2762f7ea0410c86c36ed34562cd48,200,99.477,42.3,trilobite,1.0
+production,91,104,pouca_luz,4cf6d56ee6e7498685fe4c6d608d34db,200,68.996,43.6,trilobite,1.0
+production,92,289,normal,3a6a0b19d54d4c5c8581c709805d27dc,200,91.268,64.2,trilobite,1.0
+production,93,409,normal,bcaeb26e5ecd438d9f12cd6fc6120b5a,200,74.717,37.2,tray,0.9565
+production,94,184,pouca_luz,cb00bbe11d5d473382a4903d527e7a03,200,65.768,36.7,stone wall,0.1294
+production,95,862,normal,9a06ed9c1e09413995154e3f099f7418,200,109.617,42.0,trilobite,1.0
+production,96,309,pouca_luz,5241be3905fe4a37a106d0286000e5ac,200,70.65,36.2,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1168
+production,97,308,normal,ef76493d4a7a48e185e49a1c16d52cf8,200,83.59,41.3,soccer ball,0.9908
+production,98,316,baixa_res,e7886075c6c848d8bd156c7b348efd29,200,62.782,35.1,"seashore, coast, seacoast, sea-coast",0.8196
+production,99,25,pouca_luz,cfbaa087c2c94d5f966e983bf1483117,200,81.099,63.8,tray,0.9964
+production,100,592,normal,68ae49d029244c588ef465b9f33cd1ac,200,78.741,41.8,stone wall,0.142
+production,101,864,comprimida,53180460ebad45d6afb7940b0f3ea838,200,87.146,38.0,soccer ball,0.9565
+production,102,48,normal,f8dd5ec5341d4021b59f5e4d3445ee38,200,51.516,36.5,soccer ball,0.9486
+production,103,281,pouca_luz,98e3772b21e9453b8105cffcf5f178ce,200,70.582,35.9,soccer ball,0.9975
+production,104,437,pouca_luz,b8e9257b25164c59af2e78a0d78ca9a7,200,95.1,46.6,"sandbar, sand bar",0.5912
+production,105,744,pouca_luz,af43bd2204fc4c87acef8500876e81ea,200,90.765,37.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9995
+production,106,459,normal,910ef61ad833481fa857376cdbb3f2f0,200,89.11,40.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9607
+production,107,597,normal,156c6f15dd8a4fb1804a3bdec14bf077,200,82.569,41.7,soccer ball,0.9349
+production,108,360,normal,880dcce6edde490f92efd4c595ca94fb,200,78.762,40.7,stone wall,0.3935
+production,109,758,pouca_luz,094cf3dc93854f748dff1e2f96254c9c,200,91.776,41.9,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.0594
+production,110,410,comprimida,bdaf5fc024b240da9f33432654603834,200,80.536,40.3,"seashore, coast, seacoast, sea-coast",0.8951
+production,111,690,baixa_res,2acfeaf884264b259ff35ae918abd5b3,200,75.311,34.6,trilobite,0.8183
+production,112,577,normal,fa1d47ed261a45929dc5c010253616d7,200,99.415,41.4,"mouse, computer mouse",0.3418
+production,113,541,normal,9c52171ef0d14d95afdd29d4c5e2d183,200,82.489,40.5,trilobite,1.0
+production,114,457,pouca_luz,ffb15bb416e54fa685436e0b91823e22,200,91.335,44.7,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+production,115,776,borrada,acb5e2d0ca1741089beab2d4120dfe0b,200,82.37,37.7,trilobite,0.9994
+production,116,203,normal,34605826b3fb4f8499600604c89ea340,200,65.417,36.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+production,117,790,normal,fdc62fb488824e2eb92879a7fcf35b84,200,85.785,38.2,suspension bridge,0.1328
+production,118,474,normal,3d0a35f81a604ddd8d6e446ce4bab1d1,200,87.004,39.0,trilobite,1.0
+production,119,123,normal,2993e1235ae84edb87e089850414a1fa,200,53.434,37.3,"shield, buckler",0.5811
+production,120,839,normal,34fc62bfa50f4a23af0956bd51d781cd,200,85.496,35.9,tray,0.8646
+production,121,803,pouca_luz,0c5d93d8031c48debc60fe9f956dd4cf,200,98.462,36.6,trilobite,1.0
+production,122,522,normal,16089843565e4d54a944243be04c87a1,200,84.494,36.3,"laptop, laptop computer",0.3651
+production,123,637,normal,72e0dfbd2ccf4c71b329fa53a7d47505,200,84.666,35.8,"ballpoint, ballpoint pen, ballpen, Biro",0.9901
+production,124,22,normal,176262fa052c4acc97b90076a97c0848,200,67.823,39.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+production,125,185,normal,92a0e73e0c8c4769a52085a6bf6accc8,200,59.195,39.3,tray,0.9093
+production,126,678,pouca_luz,c96f105635d74348a1bc0fea9b43f875,200,83.644,37.5,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1515
+production,127,834,comprimida,88dd9484e6b14b8c8c56aeb98446b01e,200,106.035,44.6,trilobite,1.0
+production,128,354,pouca_luz,190bd54f83ee413193e6f7948b5d6bb1,200,67.871,36.9,soccer ball,0.9879
+production,129,684,normal,4c7df2f5fa1a42b4b3a31823d90e079f,200,93.735,40.6,tray,0.6937
+production,130,364,baixa_res,28a37f999fbc4d9c8b9dc597fd70ba20,200,66.681,34.5,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1617
+production,131,786,pouca_luz,0763996dc6bf416a8b750b5279c6d632,200,90.398,39.0,trilobite,1.0
+production,132,194,normal,dec98634b08d4c03853a8b21e03d03c5,200,70.763,38.3,"seashore, coast, seacoast, sea-coast",0.8361
+production,133,838,pouca_luz,0aac38a2918d4b50ab8490d7a7de4e4a,200,97.482,40.0,soccer ball,0.9545
+production,134,799,normal,81862cd09c44434794ee86ae71ed906b,200,94.56,43.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9996
+production,135,387,normal,0ef3db3ea03846119e583e526655f56d,200,65.394,34.9,"sandbar, sand bar",0.5215
+production,136,561,normal,5157deb4705249a1a0466e31c8edd233,200,88.878,36.8,"ballpoint, ballpoint pen, ballpen, Biro",0.9732
+production,137,148,normal,8d74ee3c40ed4a849317f1279013f280,200,61.653,36.8,tray,0.9921
+production,138,624,normal,8fa44e4851c243449ea7406649189226,200,87.341,41.8,tray,0.964
+production,139,74,pouca_luz,a319adfcc25143e9acf395eb948ab492,200,68.138,37.4,"mouse, computer mouse",0.6773
+production,140,849,normal,ae834addd83844d89137259d7b9a85bf,200,102.43,42.3,trilobite,1.0
+production,141,301,normal,fd2f0644f8304dd2a11dc05809d46bca,200,80.405,38.9,"notebook, notebook computer",0.3118
+production,142,206,normal,b929151f84e347348551f7f12f9637a1,200,75.305,41.1,tray,0.9998
+production,143,213,normal,04ef1760d4da49fdb94e95e454c8ab0c,200,60.158,34.5,soccer ball,0.9999
+production,144,375,pouca_luz,afe20c393c6844bb81bf55e0bf7f3999,200,84.756,40.4,"ballpoint, ballpoint pen, ballpen, Biro",0.999
+production,145,249,normal,ac2777fbda9a4a17a3842f93b37fc0a7,200,65.241,36.7,"mouse, computer mouse",0.798
+production,146,279,comprimida,3bd23ce090044989bb52220f3e40f783,200,66.503,36.9,soccer ball,0.9866
+production,147,158,normal,672853c94d724b93957e1d4d87b74910,200,60.422,37.0,"seashore, coast, seacoast, sea-coast",0.5952
+production,148,883,normal,69b55a27340940aa84ce1dce30a9045a,200,101.774,42.9,"seashore, coast, seacoast, sea-coast",0.7952
+production,149,693,normal,31ed3a9808704759b334b01fd06b99dd,200,98.804,38.2,"seashore, coast, seacoast, sea-coast",0.5958
+production,150,643,comprimida,62ffff49652d4646aca484986b6ae1ff,200,79.451,35.1,soccer ball,0.908
+production,151,20,sem_conteudo,ff368ce54a45481d988bb3de22dbdfe6,200,56.222,43.1,kite,0.1038
+production,152,71,normal,c66fad2a9168410db455480d0284477f,200,66.842,40.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9874
+production,153,652,normal,3fa55dd5dd63474b8d4c56e95d950438,200,82.491,37.9,stone wall,0.183
+production,154,661,normal,c67b928d47d4405181e3bdb2c6536997,200,83.411,37.2,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.0985
+production,155,21,normal,2fb60fcd0baa46498b432074014378ba,200,56.719,34.9,stone wall,0.6172
+production,156,660,borrada,d77c1c7e508f445291c6e8cdf36ff71b,200,90.189,38.2,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.112
+production,157,179,normal,0cda23035519464482a10747f001b672,200,56.175,36.7,tray,0.9972
+production,158,386,normal,9b808938ae9a42b38ff558f8e894d022,200,66.834,38.0,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1796
+production,159,444,normal,a5fa52c29a2446509668ba7f118ca71f,200,67.511,37.7,trilobite,1.0
+production,160,427,normal,ff6fcfd62a14402cadb900067dcfaa52,200,76.812,35.9,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+production,161,42,borrada,fde4f69ac9004b52adfcc8a5994daf87,200,60.064,35.5,"laptop, laptop computer",0.1722
+production,162,481,normal,707acf6780ad48229664bcc51c85bd35,200,81.997,41.0,"seashore, coast, seacoast, sea-coast",0.8219
+production,163,853,pouca_luz,f4c6d6952c074a839bdc3d36bb8382c4,200,85.362,36.3,"mouse, computer mouse",0.4746
+production,164,649,normal,21f92693614449828b4da7a6e35cdf95,200,75.054,37.3,tray,0.9661
+production,165,218,pouca_luz,f92da9dc8d9546f1bc01ce8e1c592dad,200,55.404,35.3,"seashore, coast, seacoast, sea-coast",0.684
+production,166,166,pouca_luz,83635d91ba21450686514aed4d0bff23,200,65.418,40.2,soccer ball,0.9927
+production,167,392,normal,5ef2ca4a99ab4bb0b06948b863a318d1,200,69.314,37.6,"ballpoint, ballpoint pen, ballpen, Biro",0.9938
+production,168,820,normal,32a5651e79424f6183f1bd6f7d6fdcde,200,104.464,44.8,"seashore, coast, seacoast, sea-coast",0.6311
+production,169,879,pouca_luz,db60df7ea67a4dbc9a4f1a64a25039ce,200,99.116,38.8,"notebook, notebook computer",0.2309
+production,170,373,baixa_res,3d4b35cefb274636bb3d65c22bb57241,200,61.481,36.6,head cabbage,0.1138
+production,171,579,sem_conteudo,7801215b3e7a4a36be8a0cc9613a08ba,200,88.101,43.4,kite,0.1078
+production,172,167,normal,5a91114b6a474351ad375864ee2dbbc6,200,66.426,36.8,soccer ball,0.9997
+production,173,451,borrada,bbc83b71eda84ef1837a8ff602f16e7b,200,84.211,40.8,buckle,0.3525
+production,174,320,baixa_res,71e8509bbb9b45cc9c00ca3603eeb097,200,58.305,36.5,trilobite,0.9938
+production,175,737,comprimida,848c17ac6c8b4cfb81f0029fd5218c82,200,101.324,43.8,tray,0.9996
+production,176,484,normal,c595c86ea4564ed79c24736f9598d08f,200,79.19,39.2,soccer ball,0.9836
+production,177,531,pouca_luz,284017515473464b9686a3c95e4292ea,200,79.984,38.6,soccer ball,0.979
+production,178,435,baixa_res,dcf93c1e029440348b6aa94553dc999b,200,65.483,36.7,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.0805
+production,179,269,pouca_luz,becde101562443e2913b3d534ccbee2d,200,67.642,37.8,trilobite,1.0
+production,180,312,baixa_res,5f12ba4dcd0e4816812c1a2b6daa0d4a,200,61.153,37.3,trilobite,0.9997
+production,181,30,normal,a695e51cb68e459ea74609e3830aa18e,200,57.439,37.9,trilobite,1.0
+production,182,774,baixa_res,57ac452a8cd64a35b66b9f297de38eec,200,80.414,36.8,"bolo tie, bolo, bola tie, bola",0.2861
+production,183,191,pouca_luz,8b547a22fab049ecacb7e0c8a90c5099,200,62.97,37.5,trilobite,1.0
+production,184,806,pouca_luz,d663981800064013a4a0ce1bce1ead1a,200,88.125,38.8,soccer ball,0.9998
+production,185,700,normal,dfbc0e061ba34a7ab14500c4d048556b,200,98.779,42.5,tray,0.9761
+production,186,881,pouca_luz,9ca8559c25e841e7b76b8375716190a1,200,123.705,62.5,geyser,0.4821
+production,187,370,normal,49cb6be7b0a34caea21725c05e44a594,200,77.998,38.2,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+production,188,553,pouca_luz,144dee25aa864a1b9958e3ab9e94cfe7,200,93.932,42.4,"seashore, coast, seacoast, sea-coast",0.7251
+production,189,125,pouca_luz,e63a7e44f1504c2b83440b7485262704,200,67.471,36.9,soccer ball,0.9902
+production,190,293,pouca_luz,56b492724de943ef8d921c019a7ef5e6,200,63.692,35.9,"laptop, laptop computer",0.3725
+production,191,878,normal,9cba3e583d5346109bc50c8162939c58,200,99.433,38.9,"seashore, coast, seacoast, sea-coast",0.6297
+production,192,662,normal,7599500fdd05464bb43e22aa3b25369d,200,96.634,42.2,tray,0.9715
+production,193,414,normal,81e41f853e8149c1b5902cbc61e9e5c5,200,74.297,36.4,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.2715
+production,194,606,normal,4a938b3119b84f53ad2a6f2ce4cc16ae,200,77.982,34.8,"seashore, coast, seacoast, sea-coast",0.7243
+production,195,882,comprimida,5baea6c320fd4436a2b7b53cd01bc9b4,200,91.972,40.2,trilobite,0.9996
+production,196,330,normal,c5003544dec84c33ac772cae14fc342b,200,67.229,36.1,"seashore, coast, seacoast, sea-coast",0.8522
+production,197,221,normal,6f943fdb23924ba082809158dda58925,200,66.598,37.2,soccer ball,0.9998
+production,198,447,normal,695730ee57b54d19bc730211d6f67ca3,200,71.865,37.7,"laptop, laptop computer",0.4039
+production,199,321,pouca_luz,347fe293be9a4f358da7ced3862935ee,200,67.773,37.4,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.0755
+production,200,127,normal,19b829501cc14e0e85e85cb7676474fe,200,68.462,38.4,trilobite,1.0
+production,201,220,normal,db75912346604ea98955f3e2e65b684d,200,68.764,36.8,"notebook, notebook computer",0.3308
+production,202,887,normal,386e379e9f6a4ea5a089e81c571d12ab,200,95.643,38.7,soccer ball,0.9995
+production,203,713,normal,b643193743a64e8ebea83e188545b99c,200,80.194,37.8,tray,0.9975
+production,204,135,comprimida,4c505a6b278d4231b25ee24f56713f70,200,65.468,38.4,space bar,0.4977
+production,205,633,normal,6708299494fd4179a8f693f4833b947b,200,90.575,38.6,trilobite,1.0
+production,206,530,comprimida,477278cf288042beb073282942553e92,200,77.73,39.9,soccer ball,0.9974
+production,207,11,normal,1e6eab05de074c28840c42e053d0a7bf,200,57.78,37.2,"mouse, computer mouse",0.44
+production,208,587,normal,72214cf6f306405a88d9faabe5c894c2,200,93.354,39.6,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.0979
+production,209,9,pouca_luz,931c4e3175414065b186fb6f3d4ddeef,200,58.675,36.2,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+production,210,195,pouca_luz,9f6c51484bf943e196f05e0b94a1ea70,200,71.99,37.0,"ballpoint, ballpoint pen, ballpen, Biro",0.9931
+production,211,388,normal,7987577eaf6346ca9c3059a4a8342926,200,62.913,34.2,soccer ball,0.9941
+production,212,775,normal,9a09a31e5ba94d5289b3e41c59aba937,200,81.535,35.0,soccer ball,0.9293
+production,213,100,normal,a76214e9959041a2aade637df4c8a9e8,200,69.743,45.2,tray,0.9864
+production,214,438,normal,bb224a82d45544438042abab6949f58c,200,90.496,41.2,trilobite,1.0
+production,215,372,baixa_res,7743677feb684954ba4d9c961207893f,200,63.775,38.9,"sandbar, sand bar",0.2491
+production,216,602,normal,698d1a1e174a457d9c79d842f3c16811,200,84.257,37.4,soccer ball,0.9889
+production,217,347,normal,b83ea64cf1f04cf985c090f897b9afd7,200,66.502,35.7,soccer ball,0.9965
+production,218,343,normal,ffd373441db94b4380529f7bbdce9021,200,77.152,40.0,trilobite,1.0
+production,219,302,pouca_luz,0aca7b4d38e7434fa4037dfc6270a280,200,63.727,35.4,"seashore, coast, seacoast, sea-coast",0.8181
+production,220,212,normal,b62078cabb4e4fb8988855f514f1f5d3,200,59.873,32.9,"seashore, coast, seacoast, sea-coast",0.87
+production,221,821,normal,220d3f9d096b4184a2350874d19d62dd,200,88.361,38.7,"ballpoint, ballpoint pen, ballpen, Biro",0.999
+production,222,564,normal,ffe4c6c1ca90494f874ab81b68446c08,200,85.132,39.0,suspension bridge,0.2028
+production,223,738,normal,f456faaf9bb0420cb5be88440a1f8edd,200,89.948,39.8,"mouse, computer mouse",0.3149
+production,224,855,pouca_luz,69621c51ef7f44c394865b954011ddcd,200,98.591,41.1,tray,0.9691
+production,225,733,normal,bcf848cd3df44a5d8322511049a6fc49,200,90.471,37.3,stone wall,0.6208
+production,226,527,comprimida,a739ec579466430787c1114f92dd2adb,200,80.951,39.7,tray,0.9991
+production,227,580,normal,0ad071b21ee54ad7b3f42367ade2f447,200,78.796,40.9,soccer ball,0.9991
+production,228,644,normal,e5aa805bfb954a4181a9665981dddebe,200,79.452,38.4,tray,0.99
+production,229,124,normal,5d17962a069a453a9bbd04a8019e9e1b,200,76.17,44.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9994
+production,230,55,normal,ee550c7e18454ce491ed1fae2c380f41,200,67.609,37.9,tray,0.9767
+production,231,90,normal,576d899337514c31ab46a6228b401d4b,200,49.626,34.4,"notebook, notebook computer",0.3827
+production,232,337,normal,40dda6b42d6e462bb95fd250479374c7,200,75.778,37.2,stone wall,0.1953
+production,233,67,sem_conteudo,ef3e6acd322e403ea901da32c585bd16,200,61.503,37.5,kite,0.0929
+production,234,865,normal,c0188ec98bf44bd988d24e6a022b9fe1,200,88.684,35.7,"ruffed grouse, partridge, Bonasa umbellus",0.1935
+production,235,809,comprimida,dc29f0859b14413f8a4ca2a26445fbc6,200,97.735,42.1,trilobite,1.0
+production,236,869,pouca_luz,b3ada8043c0145a3be6e4f99e7363133,200,99.282,39.8,space bar,0.3401
+production,237,64,normal,c935b6420b2442e2b12f134077b0ff22,200,47.836,34.3,"notebook, notebook computer",0.3598
+production,238,743,normal,095ea33f8c09445aaf16b51d44b72677,200,106.396,42.6,tray,0.9889
+production,239,211,normal,9c77c6f949304f1ba595e768facf7bf4,200,71.634,38.5,soccer ball,0.9902
+production,240,465,borrada,fd6cd4e5ea2f4278a2f20d84c9309711,200,81.307,41.9,"laptop, laptop computer",0.2715
+production,241,137,normal,90ea6aade3304cd7a2f32dd955c57992,200,63.016,35.6,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.2533
+production,242,747,normal,37b44867337b4b26ae2402edf6b90d3b,200,85.727,36.6,soccer ball,0.9996
+production,243,611,normal,972675e9c6d340c69c1752e7ba114d46,200,90.158,40.5,"mouse, computer mouse",0.3519
+production,244,245,baixa_res,2b6db5590ffe483a8284363eaad8d44c,200,51.297,32.6,"seashore, coast, seacoast, sea-coast",0.4411
+production,245,336,pouca_luz,265d39e4240544cb99674d8f17ca22cd,200,74.804,37.4,trilobite,1.0
+production,246,420,normal,6b6c309fd4cd4558aadf84108f33413f,200,78.882,37.5,soccer ball,0.9837
+production,247,455,comprimida,2fc2b1d3d2f44ecd895ae9e89d5e809f,200,83.728,37.1,trilobite,0.9995
+production,248,175,sem_conteudo,ea86a3521f594d9ba6e5133dcb9ac345,200,74.233,39.4,kite,0.103
+production,249,144,normal,b37ddb93a51b4a98ad1638bb034b0746,200,62.635,39.9,stone wall,0.496
+production,250,403,normal,3e34066a7c2c4845840f2c94395f47d2,200,87.959,38.4,tray,0.9702
+production,251,43,normal,286b698459724c38b7a4a9cbef82abd1,200,54.607,36.0,soccer ball,0.9759
+production,252,811,normal,1ce075df3c174b9ba960cd55060dbee5,200,93.658,36.9,soccer ball,0.9899
+production,253,335,normal,14491bcf7f594a6ba9db133a43127272,200,60.609,35.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9974
+production,254,679,pouca_luz,3f0f5429e9ae4d12a350d3f4f7c0d246,200,84.397,40.4,soccer ball,0.9637
+production,255,423,pouca_luz,df9b8b8b19f74e9388f381284d1fc2fc,200,81.569,39.3,"seashore, coast, seacoast, sea-coast",0.8051
+production,256,709,pouca_luz,e472bcb000f84fc1be31dbfd2bfa77c2,200,82.351,37.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9985
+production,257,380,normal,724aa7150a0f4c4ba6660df8b5a49c9a,200,68.903,35.8,"pot, flowerpot",0.1756
+production,258,784,normal,89d1dc34482f42528ac2fa98436bfe57,200,89.95,39.6,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.1666
+production,259,149,sem_conteudo,7281ce77c7d54a5f837c164228e2d96b,200,75.888,48.8,kite,0.073
+production,260,488,normal,06ac1c44af8a4f8fbfd525a1d359ceee,200,76.658,37.3,soccer ball,0.982
+production,261,563,normal,68626a8fce804f9db6078849f5a90ba9,200,83.024,36.5,"seashore, coast, seacoast, sea-coast",0.8106
+production,262,884,comprimida,714185034b0a420abe43ea4f2ee250c5,200,90.755,35.3,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+production,263,818,pouca_luz,ded9ace2ba294613a5b1890aa8780045,200,88.997,38.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9925
+production,264,688,borrada,29bd06deca914994a44c4a34194ad92d,200,92.222,36.4,"bolo tie, bolo, bola tie, bola",0.211
+production,265,664,borrada,165b790bee024c538f83dc5e52836c94,200,85.013,38.3,soccer ball,0.9585
+production,266,468,normal,18e0b7733af04089b787639ec8dc499f,200,91.174,45.4,"notebook, notebook computer",0.3173
+production,267,727,normal,b489a692de5b4e2da86810e154b4fc39,200,82.549,36.7,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+production,268,746,pouca_luz,9fa7f36b96004fd5b7acb486c45e34dc,200,91.873,38.6,"ballpoint, ballpoint pen, ballpen, Biro",1.0
+production,269,510,normal,85d1ea328d344f5a91e23ca58e0c2ef1,200,103.009,60.8,soccer ball,0.9791
+production,270,843,baixa_res,90b3158ffc3249588ded671a71578586,200,81.776,34.9,rotisserie,0.2594
+production,271,432,pouca_luz,219bbb91da1442c2a35ac34f1f8f1819,200,74.811,38.3,"laptop, laptop computer",0.3245
+production,272,122,normal,eb70ca8eb54f4a17a370b8dc49f64ad1,200,59.276,35.5,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.2182
+production,273,209,normal,f226f006318e4106a2eb88cbbc4fc691,200,66.491,39.5,"sandbar, sand bar",0.8889
+production,274,401,normal,49aef9cdc05348b281960eabca812cc2,200,86.83,41.0,tray,0.9713
+production,275,464,baixa_res,5174bc8dba784fb2aae563d0b39a6e44,200,70.1,40.5,"ballpoint, ballpoint pen, ballpen, Biro",0.9999
+production,276,61,comprimida,da4502871b5c49d18a79880ff1c7b4db,200,67.318,37.5,"notebook, notebook computer",0.2811
+production,277,687,borrada,d50096f8fe3a4b88a75fc05042804315,200,93.683,43.1,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1161
+production,278,182,normal,d74218fdf08644f6a37ba25f25f92d80,200,68.028,39.0,"seashore, coast, seacoast, sea-coast",0.7693
+production,279,383,normal,dd7dbd57e3d84ae891bad7c3a7f01f17,200,65.598,36.2,"ballpoint, ballpoint pen, ballpen, Biro",0.9998
+production,280,894,normal,62a6d200ee474bde80196b826c372a75,200,88.977,35.5,"sandbar, sand bar",0.5549
+production,281,572,borrada,358f45c5295e40339861e0e3003a755c,200,72.966,37.7,"mouse, computer mouse",0.1341
+production,282,168,pouca_luz,9696adc8cfb6454b93acd5d7beeced9c,200,68.709,37.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9997
+production,283,445,normal,dc41e5ccf81a416085333df07afa85a5,200,79.59,37.4,"ballpoint, ballpoint pen, ballpen, Biro",0.9971
+production,284,648,normal,14defb9edca34af5bc4a8991e4eadafc,200,74.377,35.8,"mouse, computer mouse",0.5619
+production,285,645,normal,fde5e057e3e44a858641fecff5c03e51,200,87.553,36.4,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",0.155
+production,286,462,normal,a55bef102c9140b489a4a52501bc52eb,200,101.952,50.0,"American black bear, black bear, Ursus americanus, Euarctos americanus",0.1222
+production,287,763,pouca_luz,8212c27a39164e4d94cc525cfad5843d,200,88.381,39.2,"seashore, coast, seacoast, sea-coast",0.7281
+production,288,814,baixa_res,f17d7f0ee8c1433191921cb2399e632b,200,90.647,37.5,head cabbage,0.12
+production,289,581,normal,68b4141970c24a379628d2687585c977,200,88.58,39.1,tray,0.9123
+production,290,491,pouca_luz,f93c170d49314eb2b5053b1f83eb10b5,200,98.113,46.1,"ballpoint, ballpoint pen, ballpen, Biro",0.9993
+production,291,147,normal,b4a0720e026e4f5ab15a91e30984543d,200,69.734,40.3,"seashore, coast, seacoast, sea-coast",0.7587
+production,292,699,normal,df641b71687945a69662c173655f1a57,200,87.442,37.6,"shield, buckler",0.6259
+production,293,800,baixa_res,6c31e4f01031464b8ab1a1dbec2e258a,200,80.143,36.7,trilobite,0.9999
+production,294,863,normal,59c28043c5604eadb1faaba095552948,200,107.883,39.7,"mouse, computer mouse",0.3206
+production,295,778,pouca_luz,17628a08fb384062b720560139519193,200,106.623,51.7,soccer ball,0.9814
+production,296,240,normal,f03efd79745b47cf9766fea97d2c770e,200,74.205,38.9,"ballpoint, ballpoint pen, ballpen, Biro",0.9996
+production,297,27,comprimida,b86b0c53c0274c1c80ffd32fa2c26601,200,64.442,39.5,tray,0.9951
+production,298,395,normal,e7e2e10918ef4e36aecce008f63f0287,200,83.578,45.3,"seashore, coast, seacoast, sea-coast",0.8044
+production,299,204,normal,6a8c73e9f1b54be48f8ac5577818becb,200,67.653,39.5,soccer ball,0.9987
