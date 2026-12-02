@@ -36,11 +36,11 @@ digraph G {
   svc -> log [label=" 1 linha/pedido"]; send -> csv;
 
   subgraph cluster_d {
-    label=<<b>3. Análise</b><br/><font point-size="10">just report · analysis/stats.py · 7 testes</font>>;
+    label=<<b>3. Análise</b><br/><font point-size="10">just report · analysis/stats.py · 10 testes</font>>;
     fontsize=14; style="rounded,filled"; fillcolor="#eef7f1"; color="#9cc7a9";
     join [label=<<b>Junção pelo request_id</b><br/><font point-size="10">900/900 encontrados<br/>(para se faltar algum)</font>>];
     p1 [label=<<b>Passo 1 · tempo</b><br/><font point-size="10">mediana, p90, p95, p99<br/>boxplot + violino</font>>];
-    p3 [label=<<b>Passo 3 · drift</b> vs referência<br/><font point-size="10">KS mean_L (entrada)<br/>PSI top1_label (saída, permutação)<br/>KS top1_score (saída, compl.)<br/>alarme único: p &lt; 0,05</font>>];
+    p3 [label=<<b>Passo 3 · drift</b> vs referência<br/><font point-size="10">KS mean_L (entrada)<br/>PSI top1_label (saída, permutação)<br/>KS top1_score (saída, compl.)<br/>alarme: p ajustado (Holm) &lt; 0,05</font>>];
     join -> p1; join -> p3;
     {rank=same; p1; p3;}
   }
@@ -48,9 +48,9 @@ digraph G {
 
   subgraph cluster_e {
     label=<<b>Resultados (coleta oficial, 02/12/2026)</b>>; fontsize=14; style="rounded,filled"; fillcolor="#fafafa"; color="#9aa5b1";
-    r1 [label=<<b>SLA p95 &lt; 400 ms: ATENDE</b><br/><font point-size="10">p95 = 102,1 ms (cliente)</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
-    r2 [label=<<b>Entrada: MUDOU</b><br/><font point-size="10">KS mean_L = 0,163 · p = 0,00065</font>>, fillcolor="#fde2d8", color="#c0583a"];
-    r3 [label=<<b>Saídas: sem mudança</b><br/><font point-size="10">PSI = 0,115 · p = 0,11<br/>KS confiança = 0,077 · p = 0,34</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
+    r1 [label=<<b>SLA p95 &lt; 400 ms: ATENDE</b><br/><font point-size="10">p95 = 102,1 ms (cliente)<br/>IC 95%: 99,9 a 104,4 ms</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
+    r2 [label=<<b>Entrada: mudança significativa</b><br/><font point-size="10">KS mean_L = 0,163<br/>p ajustado = 0,002</font>>, fillcolor="#fde2d8", color="#c0583a"];
+    r3 [label=<<b>Saídas: sem evidência de mudança</b><br/><font point-size="10">PSI = 0,115 · p ajustado = 0,22<br/>KS confiança = 0,077 · p ajustado = 0,34<br/>(não prova igualdade nem acurácia)</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
     r4 [label=<<b>Controle: sem alarmes</b><br/><font point-size="10">os critérios não acusam<br/>mudança inexistente</font>>, fillcolor="#eceff2"];
     {rank=same; r1; r2; r3; r4;}
     r1 -> r2 -> r3 -> r4 [style=invis];

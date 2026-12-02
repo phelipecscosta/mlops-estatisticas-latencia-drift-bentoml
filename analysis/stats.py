@@ -64,7 +64,7 @@ def percentile_table(df: pd.DataFrame, column: str) -> pd.DataFrame:
 # ------------------------------- Drift: KS e PSI -------------------------------
 ALPHA = 0.05                      # nível de significância dos alarmes (KS e PSI): alarme se p < ALPHA
 PSI_STABLE, PSI_SHIFT = 0.10, 0.25  # faixas clássicas do PSI (as mesmas da Parte 1)
-PSI_EPS = 1e-4                    # piso da proporção: evita log(0) quando uma categoria some
+PSI_EPS = 1e-4                    # piso da proporção (0,01%): evita log(0) quando uma categoria some
 PSI_TOP = 10                      # categorias: as 10 mais frequentes na referência + "outras"
 
 
@@ -111,7 +111,9 @@ def psi_permutation_p(ref: pd.Series, cur: pd.Series, n_perm: int = PSI_PERMUTAT
     """p-valor do PSI por permutação: chance de o acaso, sem drift, dar um PSI >= o observado.
 
     Mistura os rótulos dos dois conjuntos, sorteia de novo quem é "referência" e quem é "atual"
-    `n_perm` vezes e conta quantos sorteios dão PSI >= o observado. Semente fixa: resultado reproduzível.
+    `n_perm` vezes e conta quantos sorteios dão PSI >= o observado. O procedimento INTEIRO é repetido
+    em cada sorteio, inclusive a escolha das 10 categorias a partir da "referência" sorteada: assim a
+    escolha das categorias não favorece o conjunto de referência original. Semente fixa: reproduzível.
     """
     observed, _ = psi_categorical(ref, cur)
     pooled = pd.concat([ref, cur], ignore_index=True).to_numpy()
@@ -121,3 +123,84 @@ def psi_permutation_p(ref: pd.Series, cur: pd.Series, n_perm: int = PSI_PERMUTAT
         perm = rng.permutation(pooled)
         hits += psi_categorical(pd.Series(perm[:len(ref)]), pd.Series(perm[len(ref):]))[0] >= observed
     return (hits + 1) / (n_perm + 1)  # +1: o próprio observado conta como um sorteio (nunca dá p = 0)
+
+
+def permutation_se(p: float, n_perm: int = PSI_PERMUTATIONS) -> float:
+    """Erro-padrão de Monte Carlo de um p-valor estimado com `n_perm` sorteios."""
+    return float(np.sqrt(p * (1 - p) / n_perm))
+
+
+def holm_adjust(pvalues) -> np.ndarray:
+    """p-valores ajustados por Holm-Bonferroni para uma família de testes.
+
+    Com vários testes, a chance de pelo menos um falso alarme cresce; o ajuste a mantém <= alfa.
+    Ordena os p-valores, multiplica o k-ésimo menor por (m - k + 1) e garante a ordem (monotonia).
+    """
+    p = np.asarray(pvalues, dtype=float)
+    m = len(p)
+    order = np.argsort(p)
+    adjusted = np.maximum.accumulate((m - np.arange(m)) * p[order])
+    out = np.empty(m)
+    out[order] = np.minimum(adjusted, 1.0)
+    return out
+
+
+BOOTSTRAP_SAMPLES = 2000  # reamostragens do intervalo de confiança dos percentis
+
+
+def bootstrap_ci(values, q: float, n_boot: int = BOOTSTRAP_SAMPLES, level: float = 0.95,
+                 seed: int = 0) -> tuple[float, float]:
+    """Intervalo de confiança do percentil `q` por bootstrap (reamostragem com reposição, semente fixa)."""
+    v = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    estimates = np.percentile(rng.choice(v, size=(n_boot, len(v)), replace=True), q, axis=1)
+    tail = (1 - level) / 2 * 100
+    low, high = np.percentile(estimates, [tail, 100 - tail])
+    return float(low), float(high)
+
+
+# ------------------------------- Vereditos (relatório e dashboard) -------------------------------
+VERDICT_CHANGE = "mudança significativa"
+VERDICT_NO_EVIDENCE = "sem evidência de mudança"  # p alto NÃO prova que as distribuições são iguais
+DRIFT_VARIABLES = [  # (coluna, papel, método): uma família de 3 testes por comparação
+    ("mean_L", "entrada", "KS"),
+    ("top1_label", "saída", "PSI"),
+    ("top1_score", "saída, complementar", "KS"),
+]
+
+
+def sla_verdict(low: float, high: float, sla_ms: float) -> str:
+    """Veredito do SLA sobre o intervalo de confiança do p95 (não só sobre a estimativa pontual)."""
+    if high < sla_ms:
+        return "ATENDE"
+    if low >= sla_ms:
+        return "NÃO ATENDE"
+    return "INCONCLUSIVO"  # o limite cai dentro do intervalo: os dados não bastam para decidir
+
+
+def drift_table(df: pd.DataFrame, alpha: float = ALPHA, n_perm: int = PSI_PERMUTATIONS) -> tuple[pd.DataFrame, dict]:
+    """KS e PSI de controle e produção contra a referência, com ajuste de Holm por comparação.
+
+    Devolve a tabela (uma linha por comparação × variável) e, por conjunto, a tabela de categorias do PSI.
+    """
+    ref = df[df["conjunto"] == "reference"]
+    rows, psi_tables = [], {}
+    for s in ["control", "production"]:
+        cur = df[df["conjunto"] == s]
+        family = []
+        for column, role, method in DRIFT_VARIABLES:
+            if method == "KS":
+                ks = ks_compare(ref[column], cur[column], alpha=alpha)
+                value, size, p, p_err = ks["D"], f"D crítico {ks['D_crit']:.3f}", ks["p"], 0.0
+            else:
+                value, psi_tables[s] = psi_categorical(ref[column], cur[column])
+                p = psi_permutation_p(ref[column], cur[column], n_perm=n_perm)
+                size, p_err = f"faixa clássica: {psi_band(value)}", permutation_se(p, n_perm)
+            family.append({"comparação": f"referência × {SET_NAMES_PT[s]}", "variável": f"{column} ({role})",
+                           "método": method, "valor": value, "tamanho": size, "p": p, "erro_p": p_err})
+        for row, p_holm in zip(family, holm_adjust([r["p"] for r in family])):
+            row["p_holm"] = p_holm
+        rows += family
+    result = pd.DataFrame(rows)
+    result["veredito"] = np.where(result["p_holm"] < alpha, VERDICT_CHANGE, VERDICT_NO_EVIDENCE)
+    return result, psi_tables

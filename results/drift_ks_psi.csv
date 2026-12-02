@@ -1,7 +1,7 @@
-comparação,variável,método,valor,referência de tamanho,p_valor,veredito
-referência × controle,mean_L (entrada),KS,0.0700,D crítico 0.111,0.4549,sem mudança
-referência × controle,top1_label (saída),PSI,0.0556,faixa clássica: estável,0.6004,sem mudança
-referência × controle,"top1_score (saída, complementar)",KS,0.0400,D crítico 0.111,0.9705,sem mudança
-referência × produção,mean_L (entrada),KS,0.1633,D crítico 0.111,0.0007,MUDOU
-referência × produção,top1_label (saída),PSI,0.1148,faixa clássica: investigar,0.1089,sem mudança
-referência × produção,"top1_score (saída, complementar)",KS,0.0767,D crítico 0.111,0.3417,sem mudança
+comparação,variável,método,valor,tamanho,p,erro_p,p_holm,veredito
+referência × controle,mean_L (entrada),KS,0.0700,D crítico 0.111,0.4549,0.0000,1.0000,sem evidência de mudança
+referência × controle,top1_label (saída),PSI,0.0556,faixa clássica: estável,0.6004,0.0155,1.0000,sem evidência de mudança
+referência × controle,"top1_score (saída, complementar)",KS,0.0400,D crítico 0.111,0.9705,0.0000,1.0000,sem evidência de mudança
+referência × produção,mean_L (entrada),KS,0.1633,D crítico 0.111,0.0007,0.0000,0.0020,mudança significativa
+referência × produção,top1_label (saída),PSI,0.1148,faixa clássica: investigar,0.1089,0.0099,0.2178,sem evidência de mudança
+referência × produção,"top1_score (saída, complementar)",KS,0.0767,D crítico 0.111,0.3417,0.0000,0.3417,sem evidência de mudança

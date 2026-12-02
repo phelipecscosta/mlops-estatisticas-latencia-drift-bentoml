@@ -33,7 +33,13 @@ digraph G {
   c5 [label=<Vereditos coerentes;<br/>controle sem alarmes>, fillcolor="#d7f0dc", color="#3d8b4f"];
   c1 -> c2 -> c3 -> c4 -> c5;
 
-  {rank=same; h1; a1; b1; c1;} {rank=same; h2; a2; b2; c2;} {rank=same; h3; a3; b3; c3;}
-  {rank=same; h4; a4; b4; c4;} {rank=same; h5; a5; b5; c5;}
-  h1 -> a1 -> b1 -> c1 [style=invis]; 
+  d1 [label=<<b>Revisão externa</b><br/><font point-size="10">relatório pronto,<br/>lido por outra pessoa</font>>, fillcolor="#eef4fb"];
+  d2 [label=<Vereditos "sem mudança";<br/>6 testes sem correção;<br/>p95 sem intervalo>, fillcolor="#fde2d8", color="#c0583a"];
+  d3 [label=<p alto não prova igualdade;<br/>vários testes inflam falsos<br/>alarmes; estabilidade da saída<br/>não é acurácia>];
+  d4 [label=<<b>"Sem evidência de mudança"</b><br/><b>+ Holm + IC do p95</b><br/><font point-size="10">ressalvas no relatório</font>>, fillcolor="#dff2df", color="#3d8b4f"];
+  d5 [label=<Mesmos vereditos,<br/>agora defensáveis<br/><font point-size="10">(p ajustado da entrada = 0,002)</font>>, fillcolor="#d7f0dc", color="#3d8b4f"];
+  d1 -> d2 -> d3 -> d4 -> d5;
+  {rank=same; h1; a1; b1; c1; d1;} {rank=same; h2; a2; b2; c2; d2;} {rank=same; h3; a3; b3; c3; d3;}
+  {rank=same; h4; a4; b4; c4; d4;} {rank=same; h5; a5; b5; c5; d5;}
+  h1 -> a1 -> b1 -> c1 -> d1 [style=invis]; 
 }

@@ -4,7 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analysis.stats import SETS, join_with_log, ks_compare, percentile_table, psi_band, psi_categorical, psi_permutation_p
+from analysis.stats import (
+    SETS, bootstrap_ci, drift_table, holm_adjust, join_with_log, ks_compare, percentile_table, psi_band, psi_categorical,
+    psi_permutation_p,
+)
 
 
 def fake_data(n: int = 10) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -74,3 +77,27 @@ def test_psi_permutacao():
     assert psi_permutation_p(ref, ref.copy(), n_perm=200) == pytest.approx(1.0)  # sem diferença: p = 1
     cur = pd.Series(["a"] * 90 + ["b"] * 10)  # composição bem diferente
     assert psi_permutation_p(ref, cur, n_perm=200) < 0.01
+
+
+# ------------------------------- Holm e bootstrap -------------------------------
+def test_holm():
+    assert holm_adjust([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    assert holm_adjust([0.5, 0.9]) == pytest.approx([1.0, 1.0])  # nunca passa de 1
+
+
+def test_bootstrap_ci_do_p95():
+    values = np.arange(1, 101, dtype=float)
+    low, high = bootstrap_ci(values, 95)
+    assert low < np.percentile(values, 95) < high
+    assert bootstrap_ci(values, 95) == (low, high)  # semente fixa: reproduzível
+
+
+def test_drift_table_sem_diferenca_nao_acusa():
+    rng = np.random.default_rng(1)
+    base = pd.DataFrame({"mean_L": rng.normal(100, 20, 100), "top1_score": rng.uniform(0, 1, 100),
+                         "top1_label": rng.choice(list("abcde"), 100)})
+    df = pd.concat([base.assign(conjunto=s) for s in SETS], ignore_index=True)  # 3 conjuntos idênticos
+    result, _ = drift_table(df, n_perm=50)
+    assert len(result) == 6
+    assert (result["veredito"] == "sem evidência de mudança").all()
+    assert (result["p_holm"] >= result["p"]).all()  # o ajuste nunca diminui o p-valor

@@ -28,8 +28,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # permite "from analysis ..." rodando o script de qualquer pasta
 from analysis.stats import (  # noqa: E402
-    ALPHA, SET_NAMES_PT, SETS, join_with_log, ks_compare, load_collection, load_log, percentile_table, psi_band,
-    psi_categorical, psi_permutation_p,
+    ALPHA, BOOTSTRAP_SAMPLES, PSI_EPS, PSI_PERMUTATIONS, PSI_TOP, SET_NAMES_PT, SETS, bootstrap_ci, drift_table,
+    join_with_log, load_collection, load_log, percentile_table, sla_verdict,
 )
 import numpy as np  # noqa: E402
 
@@ -74,17 +74,21 @@ def latency_section(df, out: Path, sla_ms: float) -> str:
     plt.close(fig)
 
     p95 = client.loc["total", "p95"]
+    low, high = bootstrap_ci(df["client_ms"], 95)
     overhead = (df["client_ms"] - df["latency_ms"]).median()
-    verdict = "ATENDE" if p95 < sla_ms else "NÃO ATENDE"
+    verdict = sla_verdict(low, high, sla_ms)
     return "\n\n".join([
         "## 1. Tempo de resposta (POST /classify)",
         "Tempo no cliente (ida e volta, o que o SLA mede) e no servidor (`latency_ms` do log), em ms:",
         md_table(table),
         f"Diferença mediana cliente - servidor: {overhead:.1f} ms (rede local, HTTP e montagem do pedido).",
         f"**SLA \"p95 < {sla_ms:.0f} ms\": {verdict}** — p95 no cliente = {p95:.1f} ms "
-        f"({p95 / sla_ms:.0%} do limite).",
+        f"(IC 95% por bootstrap, {BOOTSTRAP_SAMPLES} reamostragens: {low:.1f} a {high:.1f} ms; "
+        f"{high / sla_ms:.0%} do limite no extremo superior). O veredito usa o intervalo: ATENDE se o "
+        "limite superior fica abaixo do SLA, NÃO ATENDE se o inferior fica acima, INCONCLUSIVO se o SLA cai dentro.",
         "![Boxplot e violino](latencia_boxplot_violino.png)",
     ])
+
 
 def ecdf(values):
     """Distribuição acumulada empírica: x ordenado e fração de valores <= x."""
@@ -119,36 +123,25 @@ def plot_ecdfs(ax, df, column: str, xlabel: str, title: str) -> None:
     ax.legend(loc="upper left")
 
 
-def drift_section(df, out: Path) -> str:
-    """Passo 3: drift contra a referência. Mesmo critério de alarme para KS e PSI: p < 0,05.
+def unexpected_classes(df, top: int = PSI_TOP, n: int = 8) -> pd.DataFrame:
+    """Classes que caem em "outras" no PSI (fora das `top` mais frequentes da referência), por conjunto."""
+    keep = df.loc[df["conjunto"] == "reference", "top1_label"].value_counts().index[:top]
+    other = df[~df["top1_label"].isin(keep)]
+    counts = pd.crosstab(other["top1_label"].str.split(",").str[0], other["conjunto"])
+    counts = counts.reindex(columns=SETS, fill_value=0).rename(columns=SET_NAMES_PT)
+    return counts.sort_values("produção", ascending=False).head(n)
 
-    - mean_L (entrada, contínua)        -> KS
-    - top1_label (saída, categórica)    -> PSI, com p-valor por permutação
-    - top1_score (saída, contínua)      -> KS, complementar: o rótulo é pouco sensível quando os
-                                           erros do modelo se espalham por muitas classes
-    """
-    ref = df[df["conjunto"] == "reference"]
-    rows, tables = [], {}
-    for s in ["control", "production"]:
-        cur = df[df["conjunto"] == s]
-        comparison = f"referência × {SET_NAMES_PT[s]}"
-        for column, role in [("mean_L", "entrada"), ("top1_score", "saída, complementar")]:
-            ks = ks_compare(ref[column], cur[column])
-            rows.append({"comparação": comparison, "variável": f"{column} ({role})", "método": "KS",
-                         "valor": ks["D"], "referência de tamanho": f"D crítico {ks['D_crit']:.3f}",
-                         "p_valor": ks["p"]})
-        psi, tables[s] = psi_categorical(ref["top1_label"], cur["top1_label"])
-        rows.append({"comparação": comparison, "variável": "top1_label (saída)", "método": "PSI",
-                     "valor": psi, "referência de tamanho": f"faixa clássica: {psi_band(psi)}",
-                     "p_valor": psi_permutation_p(ref["top1_label"], cur["top1_label"])})
-    result = pd.DataFrame(rows)
-    result["veredito"] = np.where(result["p_valor"] < ALPHA, "MUDOU", "sem mudança")
-    order = {"mean_L (entrada)": 0, "top1_label (saída)": 1, "top1_score (saída, complementar)": 2}
-    result = result.sort_values(["comparação", "variável"], key=lambda c: c.map(order) if c.name == "variável" else c)
+
+def drift_section(df, out: Path) -> str:
+    """Passo 3: KS (mean_L, top1_score) e PSI (top1_label) contra a referência; alarme se p ajustado (Holm) < 0,05."""
+    result, tables = drift_table(df)
     result.to_csv(out / "drift_ks_psi.csv", index=False, float_format="%.4f")
-    shown = result.assign(valor=result["valor"].map("{:.3f}".format),
-                          p_valor=result["p_valor"].map("{:.2g}".format)).set_index("comparação")
-    shown = shown.rename(columns={"p_valor": "p-valor"})
+    shown = result.assign(
+        valor=result["valor"].map("{:.3f}".format),
+        p=[f"{p:.2g} ± {e:.2f}" if e else f"{p:.2g}" for p, e in zip(result["p"], result["erro_p"])],
+        p_holm=result["p_holm"].map("{:.2g}".format),
+    ).drop(columns="erro_p").rename(columns={"p": "p-valor", "p_holm": "p ajustado (Holm)",
+                                              "tamanho": "referência de tamanho"}).set_index("comparação")
 
     # Figura 1: acumuladas (KS) da entrada e da saída contínua
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
@@ -171,28 +164,42 @@ def drift_section(df, out: Path) -> str:
     ax.figure.savefig(out / "drift_top1_label_barras.png", dpi=120)
     plt.close(ax.figure)
 
+    # Parcela de cada categoria no PSI da produção (o PSI é a soma da última coluna)
+    contrib = tables["production"].copy()
+    contrib.index = [c.split(",")[0] for c in contrib.index]
+    contrib = contrib.rename(columns={"atual": "produção", "parcela_psi": "parcela no PSI"})
+    contrib[["referência", "produção"]] *= 100  # em %
+
     # Produção por tipo de pedido: explica QUAL problema mexeu na entrada e na saída
     prod_df = df[df["conjunto"] == "production"]
     by_type = prod_df.groupby("tipo").agg(n=("request_id", "count"), mean_L_mediana=("mean_L", "median"),
                                           confianca_mediana=("top1_score", "median"))
+    by_type.insert(1, "% observada", 100 * by_type["n"] / len(prod_df))
     by_type = by_type.sort_values("n", ascending=False)
-    top_contrib = tables["production"]["parcela_psi"].sort_values(ascending=False).head(3)
 
     return "\n\n".join([
         "## 2. Drift: referência × controle e referência × produção",
-        "Critério único de alarme: **p-valor < 0,05** (a diferença dificilmente é acaso). KS: p-valor do teste "
-        "de duas amostras; PSI: p-valor por permutação (1000 sorteios). O D e o PSI medem o TAMANHO da "
-        "mudança; o D crítico e a faixa clássica do PSI (< 0,10 estável · 0,10–0,25 investigar · > 0,25 "
-        "mudança) são só referências de tamanho. O controle tem a mesma receita da referência: os valores "
-        "dele mostram o ruído natural da amostragem.",
+        "Três perguntas diferentes: **significância** (a diferença dificilmente é acaso? p-valor), **magnitude** "
+        "(quanto mudou? D e PSI) e **relevância operacional** (é um risco para o serviço? decisão humana, que "
+        "nenhum teste responde). KS: p-valor do teste de duas amostras. PSI: p-valor por permutação "
+        f"({PSI_PERMUTATIONS} sorteios; a escolha das {PSI_TOP} categorias é refeita em cada sorteio; ± = erro de "
+        f"Monte Carlo); proporções nulas recebem o piso {PSI_EPS:g} para evitar log(0). Os 3 testes de cada "
+        f"comparação formam uma família: alarme se o **p ajustado por Holm < {ALPHA:g}**. \"Sem evidência de "
+        "mudança\" NÃO prova que as distribuições são iguais. O controle tem a mesma receita da referência: os "
+        "valores dele mostram o ruído natural da amostragem.",
         md_table(shown),
         "![Distribuições acumuladas (KS)](drift_ks_acumuladas.png)",
         "![Rótulo top-1 por conjunto (PSI)](drift_top1_label_barras.png)",
-        "Categorias que mais contribuíram para o PSI da produção: "
-        + "; ".join(f"{cat} ({v:.3f})" for cat, v in top_contrib.items()) + ".",
-        "Produção por tipo de pedido (só existe na simulação; em produção real o tipo é desconhecido):",
+        "Parcela de cada categoria no PSI da produção (proporções em %):",
+        md_table(contrib, digits=3),
+        f"Classes agrupadas em \"outras\" (fora das {PSI_TOP} mais frequentes da referência), em número de "
+        "pedidos — mudanças DENTRO de \"outras\" não aparecem no PSI:",
+        md_table(unexpected_classes(df)),
+        "Produção por tipo de pedido (só existe na simulação; em produção real o tipo é desconhecido). "
+        "Planejado: 57% normal, 20% pouca luz, ~6,7% cada borrada/comprimida/baixa resolução, 3% sem conteúdo:",
         md_table(by_type, digits=2),
     ])
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Relatório de estatísticas de monitoramento (Parte 2).")

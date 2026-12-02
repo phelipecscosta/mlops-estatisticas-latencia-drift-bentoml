@@ -25,7 +25,7 @@ cd mlops-estatisticas-latencia-drift-bentoml
 just all            # sem just: uv sync --locked && uv run pytest -v
 ```
 
-Esperado: `43 passed` (36 testes do serviço e do log, herdados da Parte 1, + 7 das estatísticas). Primeira vez: cerca de 3 min
+Esperado: `46 passed` (36 testes do serviço e do log, herdados da Parte 1, + 10 das estatísticas). Primeira vez: cerca de 3 min
 (baixa Python 3.11, dependências e modelo); depois, segundos.
 
 ### Passo 2 — Subir o serviço (terminal 1)
@@ -68,7 +68,7 @@ Leva cerca de 10 s e imprime o resumo em Markdown (tabelas e vereditos). Arquivo
 | `reference.csv`, `control.csv`, `production.csv` | um pedido por linha: conjunto, tipo, `request_id`, status, tempo no cliente, resposta do modelo (gerados no Passo 3) |
 | `latencia_percentis.csv` | n, mín., mediana, p90, p95, p99 e máx. do tempo no cliente e no servidor, por conjunto e no total |
 | `latencia_boxplot_violino.png` | boxplot e gráfico de violino do tempo no cliente |
-| `drift_ks_psi.csv` | KS (`mean_L`, `top1_score`) e PSI (`top1_label`) contra a referência, com p-valores e vereditos |
+| `drift_ks_psi.csv` | KS (`mean_L`, `top1_score`) e PSI (`top1_label`) contra a referência, com p-valores, p ajustados por Holm e vereditos |
 | `drift_ks_acumuladas.png` | distribuições acumuladas do brilho e da confiança (o KS é a maior distância vertical) |
 | `drift_top1_label_barras.png` | proporção de cada classe top-1 por conjunto (base do PSI) |
 | `resumo.md` | todas as tabelas e vereditos acima, em Markdown |
@@ -104,8 +104,8 @@ Lê `results/dados_analise.csv`, que já está versionado: **abre direto num clo
 ```
 scripts/collect_sets.py     monta e envia os três conjuntos; grava results/<conjunto>.csv
 scripts/report_stats.py     gera tabelas, figuras e resumo a partir de results/ e do log
-analysis/stats.py           funções de estatística: leitura, junção pelo request_id, percentis, KS, PSI, permutação
-tests/test_stats.py         7 testes rápidos das funções acima (não sobem o serviço)
+analysis/stats.py           funções de estatística: leitura, junção pelo request_id, percentis e IC (bootstrap), KS, PSI, permutação, Holm
+tests/test_stats.py         10 testes rápidos das funções acima (não sobem o serviço)
 results/                    resultados da coleta oficial (versionados como evidência)
 docs/figuras/               figuras do relatório (PNG) e suas fontes Graphviz (.dot)
 dashboard.py                extra: dashboard em Streamlit (mesmas funções de analysis/stats.py)
@@ -138,7 +138,7 @@ Mudanças em arquivos da Parte 1: `monitoring/middleware.py` aceita o cenário `
 # Parte 1 — Monitoramento de um serviço de inferência (ResNet-50 + BentoML)
 
 O conteúdo abaixo é o README da Parte 1, mantido porque descreve o serviço, o log e o `/metrics` que a Parte 2 usa. Nos
-comandos de instalação, troque a URL do repositório pela deste. A contagem de testes citada abaixo é a da Parte 1; a atual é 43.
+comandos de instalação, troque a URL do repositório pela deste. A contagem de testes citada abaixo é a da Parte 1; a atual é 46.
 
 O serviço de classificação de imagens
 [servico-classificacao-imagens-bentoml](https://github.com/phelipecscosta/servico-classificacao-imagens-bentoml)
