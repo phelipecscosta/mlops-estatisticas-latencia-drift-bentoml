@@ -1,8 +1,134 @@
-# Monitoramento de um serviço de inferência (ResNet-50 + BentoML)
+# Estatísticas de monitoramento de um serviço de inferência (ResNet-50 + BentoML)
 
-Projeto de MLOps (CESAR School, AV2 — Parte 1). O serviço de classificação de imagens
+Projeto de MLOps (CESAR School, AV2 — **Parte 2**). Parte do serviço monitorado entregue na Parte 1
+([mlops-monitoramento-inferencia-bentoml](https://github.com/phelipecscosta/mlops-monitoramento-inferencia-bentoml),
+commit `30fab75`, copiado sem histórico: o primeiro commit deste repositório é a cópia literal, e os seguintes mostram só o
+que a Parte 2 mudou) e calcula, com scripts em Python, as estatísticas de monitoramento do endpoint `POST /classify`:
+
+- **Passo 1:** percentis (mediana, p90, p95, p99), boxplot e gráfico de violino do tempo de resposta, com o veredito de um SLA
+  sobre o p95;
+- **Passos 2 e 3:** um conjunto de referência ("inputs ideais"), um de controle e um "em produção" (300 pedidos válidos cada),
+  enviados ao serviço; KS da variável de entrada `mean_L` e PSI da variável de saída `top1_label` contra a referência.
+
+**Resultados e discussão:** [`RELATORIO.md`](RELATORIO.md) · **Declaração de uso de IA:** [`DECLARACAO_USO_IA.md`](DECLARACAO_USO_IA.md)
+
+## Parte 2 — Manual de uso
+
+Requisitos: os mesmos da Parte 1 (seção [1. Requisitos](#1-requisitos)): `git`, `uv` e, opcionalmente, `just`. Roda em CPU.
+São necessários **dois terminais**: um para o serviço e outro para a coleta e o relatório.
+
+### Passo 1 — Clonar, instalar e validar (terminal 1)
+
+```bash
+git clone https://github.com/phelipecscosta/mlops-estatisticas-latencia-drift-bentoml.git
+cd mlops-estatisticas-latencia-drift-bentoml
+just all            # sem just: uv sync --locked && uv run pytest -v
+```
+
+Esperado: `43 passed` (36 testes do serviço e do log, herdados da Parte 1, + 7 das estatísticas). Primeira vez: cerca de 3 min
+(baixa Python 3.11, dependências e modelo); depois, segundos.
+
+### Passo 2 — Subir o serviço (terminal 1)
+
+```bash
+just serve          # sem just: uv run bentoml serve service:ImageClassifier
+```
+
+Espere a mensagem de que o servidor está ouvindo na porta 3000. Deixe este terminal aberto.
+
+### Passo 3 — Coletar os três conjuntos (terminal 2)
+
+```bash
+just collect        # sem just: uv run python scripts/collect_sets.py
+```
+
+Monta os conjuntos em memória (sementes fixas, nenhuma imagem vai a disco), faz 10 pedidos de aquecimento e envia os 900
+pedidos, um por vez, em ordem sorteada entre os conjuntos. Leva **3 a 4 minutos**. Esperado ao final:
+
+```
+[reference] 300 válidos, 0 com erro; mediana no cliente: ~80 ms -> ...results/reference.csv
+[control] 300 válidos, 0 com erro; ...
+[production] 300 válidos, 0 com erro; ...
+Coleta concluída. Log do servidor em: logs/inference.jsonl
+```
+
+Para medidas de tempo mais estáveis: notebook na tomada e sem programas pesados abertos. A coleta sobrescreve os CSVs de
+`results/`; o log só acumula (a análise usa apenas os pedidos da última coleta, pelo `request_id`).
+
+### Passo 4 — Gerar o relatório (terminal 2; o serviço pode estar desligado)
+
+```bash
+just report         # sem just: uv run python scripts/report_stats.py
+```
+
+Leva cerca de 10 s e imprime o resumo em Markdown (tabelas e vereditos). Arquivos gravados em `results/`:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `reference.csv`, `control.csv`, `production.csv` | um pedido por linha: conjunto, tipo, `request_id`, status, tempo no cliente, resposta do modelo (gerados no Passo 3) |
+| `latencia_percentis.csv` | n, mín., mediana, p90, p95, p99 e máx. do tempo no cliente e no servidor, por conjunto e no total |
+| `latencia_boxplot_violino.png` | boxplot e gráfico de violino do tempo no cliente |
+| `drift_ks_psi.csv` | KS (`mean_L`, `top1_score`) e PSI (`top1_label`) contra a referência, com p-valores e vereditos |
+| `drift_ks_acumuladas.png` | distribuições acumuladas do brilho e da confiança (o KS é a maior distância vertical) |
+| `drift_top1_label_barras.png` | proporção de cada classe top-1 por conjunto (base do PSI) |
+| `resumo.md` | todas as tabelas e vereditos acima, em Markdown |
+
+Os resultados da coleta oficial já estão versionados em `results/`: dá para lê-los sem rodar nada. Para gerá-los de novo, é
+preciso o log, que não é versionado: rode os Passos 2 a 4.
+
+### Opções
+
+| Comando | Opção | Padrão | Para que serve |
+|---|---|---|---|
+| `just collect` | `--n` | 300 | pedidos por conjunto (o enunciado exige no mínimo 100) |
+| `just collect` | `--sets` | os três | enviar só alguns conjuntos, ex.: `--sets production` |
+| `just collect` | `--workers` | 1 | pedidos simultâneos (1 = um por vez, o tempo de serviço sem fila) |
+| `just collect` | `--url` | `http://127.0.0.1:3000` | endereço do serviço |
+| `just report` | `--sla-ms` | 400 | limite do SLA para o p95, em ms, ex.: `just report --sla-ms 100` |
+| `just report` | `--results`, `--log` | `results/`, `logs/inference.jsonl` | pastas de entrada e saída |
+
+### Arquivos da Parte 2
+
+```
+scripts/collect_sets.py     monta e envia os três conjuntos; grava results/<conjunto>.csv
+scripts/report_stats.py     gera tabelas, figuras e resumo a partir de results/ e do log
+analysis/stats.py           funções de estatística: leitura, junção pelo request_id, percentis, KS, PSI, permutação
+tests/test_stats.py         7 testes rápidos das funções acima (não sobem o serviço)
+results/                    resultados da coleta oficial (versionados como evidência)
+RELATORIO.md                relatório breve
+DECLARACAO_USO_IA.md        declaração de uso de IA
+```
+
+Mudanças em arquivos da Parte 1: `monitoring/middleware.py` aceita o cenário `production` (+1 teste em
+`tests/test_logging.py`); `justfile` ganhou `collect` e `report`; `pyproject.toml` teve o nome do pacote trocado.
+
+### Decisões de processo
+
+- **Repositório novo, copiado da Parte 1 sem histórico:** a Parte 1 entregue fica intacta, e o histórico mostra só o que mudou.
+- **`results/` versionada:** CSVs, figuras e resumo da coleta oficial servem de evidência (cerca de 100 KB; sem imagens nem
+  dados pessoais: o `request_id` é aleatório). O log bruto continua fora do git, como na Parte 1.
+- **SLA como parâmetro:** o enunciado cita "p95 abaixo de 400 ms" como exemplo; outro limite se testa com `--sla-ms`.
+
+### Problemas comuns (Parte 2)
+
+| Sintoma | Causa e solução |
+|---|---|
+| `Serviço indisponível em http://127.0.0.1:3000` | O serviço não está no ar: rode `just serve` no terminal 1 e espere ele subir |
+| `ERRO: N pedido(s) da coleta não estão no log` | O log não é o da coleta dos CSVs (por exemplo, foi apagado depois da coleta): rode `just collect` de novo |
+| `ERRO: Log vazio ou inexistente` | Ainda não houve coleta nesta cópia do repositório: rode os Passos 2 e 3 |
+| `ATENÇÃO: N pedido(s) sem status 200` | Algum pedido falhou; veja a coluna `http_status` nos CSVs. Os conjuntos devem ter só pedidos válidos |
+| Terminal "travado" com `(END)` | É o paginador do `git`: aperte `q` |
+
+---
+
+# Parte 1 — Monitoramento de um serviço de inferência (ResNet-50 + BentoML)
+
+O conteúdo abaixo é o README da Parte 1, mantido porque descreve o serviço, o log e o `/metrics` que a Parte 2 usa. Nos
+comandos de instalação, troque a URL do repositório pela deste. A contagem de testes citada abaixo é a da Parte 1; a atual é 43.
+
+O serviço de classificação de imagens
 [servico-classificacao-imagens-bentoml](https://github.com/phelipecscosta/servico-classificacao-imagens-bentoml)
-(commit `8f59d10`, tag `sr1.1`) foi copiado para este repositório e ganhou **monitoramento**:
+(commit `8f59d10`, tag `sr1.1`) ganhou, na Parte 1, **monitoramento**:
 
 - **Log em arquivo** (`logs/inference.jsonl`): uma linha JSON por pedido, com características
   numéricas/categóricas da imagem recebida (entrada) e o resultado da inferência (saída). O arquivo
@@ -18,12 +144,22 @@ A escolha das variáveis e do formato do log está justificada numa análise CRI
 
 ## Sumário
 
-- [Monitoramento de um serviço de inferência (ResNet-50 + BentoML)](#monitoramento-de-um-serviço-de-inferência-resnet-50--bentoml)
+- [Estatísticas de monitoramento de um serviço de inferência (ResNet-50 + BentoML)](#estatísticas-de-monitoramento-de-um-serviço-de-inferência-resnet-50--bentoml)
+  - [Parte 2 — Manual de uso](#parte-2--manual-de-uso)
+    - [Passo 1 — Clonar, instalar e validar (terminal 1)](#passo-1--clonar-instalar-e-validar-terminal-1)
+    - [Passo 2 — Subir o serviço (terminal 1)](#passo-2--subir-o-serviço-terminal-1)
+    - [Passo 3 — Coletar os três conjuntos (terminal 2)](#passo-3--coletar-os-três-conjuntos-terminal-2)
+    - [Passo 4 — Gerar o relatório (terminal 2; o serviço pode estar desligado)](#passo-4--gerar-o-relatório-terminal-2-o-serviço-pode-estar-desligado)
+    - [Opções](#opções)
+    - [Arquivos da Parte 2](#arquivos-da-parte-2)
+    - [Decisões de processo](#decisões-de-processo)
+    - [Problemas comuns (Parte 2)](#problemas-comuns-parte-2)
+- [Parte 1 — Monitoramento de um serviço de inferência (ResNet-50 + BentoML)](#parte-1--monitoramento-de-um-serviço-de-inferência-resnet-50--bentoml)
   - [Sumário](#sumário)
   - [1. Requisitos](#1-requisitos)
   - [2. Do `git clone` ao log crescendo](#2-do-git-clone-ao-log-crescendo)
-    - [Passo 1 — Clonar, instalar e validar (terminal 1)](#passo-1--clonar-instalar-e-validar-terminal-1)
-    - [Passo 2 — Subir o serviço (terminal 1)](#passo-2--subir-o-serviço-terminal-1)
+    - [Passo 1 — Clonar, instalar e validar (terminal 1)](#passo-1--clonar-instalar-e-validar-terminal-1-1)
+    - [Passo 2 — Subir o serviço (terminal 1)](#passo-2--subir-o-serviço-terminal-1-1)
     - [Passo 3 — Acompanhar o log (terminal 2)](#passo-3--acompanhar-o-log-terminal-2)
     - [Passo 4 — Gerar carga com um comando (terminal 3)](#passo-4--gerar-carga-com-um-comando-terminal-3)
     - [Passo 5 — (Opcional) Analisar o log](#passo-5--opcional-analisar-o-log)
